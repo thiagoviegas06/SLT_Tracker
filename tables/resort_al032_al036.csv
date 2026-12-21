@@ -1,0 +1,9 @@
+animal,tracker,true_pairs,found_without,found_with,wrong_with,wrong_without,nopartner_units,nopartner_matched_with,nopartner_matched_without,recall_without,recall_with,gain_pts,missed_recovered_pct,accuracy_with
+AL032,SLT_Tracker v1 (ours),1367,1363,1363,1,1,142,26,24,99.71,99.71,0.0,0.0,98.06
+AL032,DeepUnitMatch (held-out),1367,1152,1351,20,22,142,21,12,84.27,98.83,14.56,92.56,97.05
+AL032,UnitMatch,1367,1243,1319,24,23,142,17,16,90.93,96.49,5.56,61.29,96.99
+AL032,pyDANT,1367,1076,1146,0,0,142,7,9,78.71,83.83,5.12,24.05,99.39
+AL036,SLT_Tracker v1 (ours),830,825,825,0,0,77,17,15,99.4,99.4,0.0,0.0,97.98
+AL036,DeepUnitMatch (held-out),830,719,823,18,23,77,14,9,86.63,99.16,12.53,93.69,96.26
+AL036,UnitMatch,830,781,815,10,13,77,13,10,94.1,98.19,4.1,69.39,97.26
+AL036,pyDANT,830,614,682,0,0,77,3,4,73.98,82.17,8.19,31.48,99.56

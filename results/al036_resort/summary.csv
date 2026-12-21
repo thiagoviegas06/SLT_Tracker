@@ -1,0 +1,16 @@
+method,certain_pairs,found,wrong,no_partner_units,no_partner_matched,days,recall,precision,false_match_rate_no_partner
+UnitMatch,830,781,13,77,10,15,0.941,0.971,0.13
+UnitMatch + SLT,830,815,10,77,13,15,0.982,0.973,0.169
+pyDANT,830,614,0,77,4,15,0.74,0.994,0.052
+pyDANT + SLT,830,682,0,77,3,15,0.822,0.996,0.039
+Ours (SLT codebook),830,820,1,77,8,15,0.988,0.989,0.104
+"Ours, no range rule",830,823,1,77,23,15,0.992,0.972,0.299
+"Ours, no range rule + SLT network",830,823,1,77,25,15,0.992,0.969,0.325
+"Ours, no range rule, DREDge",830,825,0,77,27,15,0.994,0.968,0.351
+"Ours, no range rule + SLT network, DREDge",830,825,0,77,23,15,0.994,0.973,0.299
+"Ours, fragment-aware rules, DREDge",830,825,0,77,15,15,0.994,0.982,0.195
+"Ours, fragment-aware rules + SLT network, DREDge",830,825,0,77,17,15,0.994,0.98,0.221
+"DeepUnitMatch, held-out model",830,719,23,77,9,15,0.866,0.957,0.117
+"DeepUnitMatch, held-out model + SLT",830,823,18,77,14,15,0.992,0.963,0.182
+"DeepUnitMatch, shipped model (saw AL036)",830,715,17,77,10,15,0.861,0.964,0.13
+"DeepUnitMatch, shipped model (saw AL036) + SLT",830,820,15,77,14,15,0.988,0.966,0.182

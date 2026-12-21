@@ -1,0 +1,342 @@
+[
+ {
+  "group": "Re-sort",
+  "test": "AL032",
+  "tp": 1367,
+  "sessions": 11,
+  "SLT_Tracker (v1)": {
+   "found": 1363,
+   "made": 1390
+  },
+  "UnitMatch + SLT": {
+   "found": 1319,
+   "made": 1360
+  },
+  "pyDANT + SLT": {
+   "found": 1146,
+   "made": 1153
+  },
+  "DeepUnitMatch + SLT": {
+   "found": 1351,
+   "made": 1392
+  },
+  "UnitMatch": {
+   "found": 1243,
+   "made": 1282
+  },
+  "pyDANT": {
+   "found": 1076,
+   "made": 1085
+  },
+  "DeepUnitMatch": {
+   "found": 1152,
+   "made": 1186
+  }
+ },
+ {
+  "group": "Re-sort",
+  "test": "AL031",
+  "tp": 445,
+  "sessions": 13,
+  "SLT_Tracker (v1)": {
+   "found": 440,
+   "made": 451
+  },
+  "UnitMatch + SLT": {
+   "found": 428,
+   "made": 437
+  },
+  "pyDANT + SLT": {
+   "found": 388,
+   "made": 391
+  },
+  "DeepUnitMatch + SLT": {
+   "found": 443,
+   "made": 458
+  },
+  "UnitMatch": {
+   "found": 417,
+   "made": 429
+  },
+  "pyDANT": {
+   "found": 365,
+   "made": 369
+  },
+  "DeepUnitMatch": {
+   "found": 401,
+   "made": 413
+  }
+ },
+ {
+  "group": "Re-sort",
+  "test": "AL036",
+  "tp": 830,
+  "sessions": 15,
+  "SLT_Tracker (v1)": {
+   "found": 825,
+   "made": 842
+  },
+  "UnitMatch + SLT": {
+   "found": 815,
+   "made": 838
+  },
+  "pyDANT + SLT": {
+   "found": 682,
+   "made": 685
+  },
+  "DeepUnitMatch + SLT": {
+   "found": 823,
+   "made": 855
+  },
+  "UnitMatch": {
+   "found": 781,
+   "made": 804
+  },
+  "pyDANT": {
+   "found": 614,
+   "made": 618
+  },
+  "DeepUnitMatch": {
+   "found": 719,
+   "made": 751
+  }
+ },
+ {
+  "group": "Re-sort",
+  "test": "MEArec",
+  "tp": 617,
+  "sessions": 4,
+  "SLT_Tracker (v1)": {
+   "found": 591,
+   "made": 627
+  },
+  "UnitMatch + SLT": {
+   "found": 596,
+   "made": 659
+  },
+  "pyDANT + SLT": {
+   "found": 509,
+   "made": 516
+  },
+  "DeepUnitMatch + SLT": {
+   "found": 603,
+   "made": 654
+  },
+  "UnitMatch": {
+   "found": 581,
+   "made": 640
+  },
+  "pyDANT": {
+   "found": 498,
+   "made": 505
+  },
+  "DeepUnitMatch": {
+   "found": 588,
+   "made": 640
+  }
+ },
+ {
+  "group": "Re-sort",
+  "test": "Extra-motion",
+  "tp": 225,
+  "sessions": 5,
+  "SLT_Tracker (v1)": {
+   "found": 194,
+   "made": 247
+  },
+  "UnitMatch + SLT": {
+   "found": 199,
+   "made": 257
+  },
+  "pyDANT + SLT": {
+   "found": 126,
+   "made": 139
+  },
+  "DeepUnitMatch + SLT": {
+   "found": 183,
+   "made": 236
+  },
+  "UnitMatch": {
+   "found": 180,
+   "made": 238
+  },
+  "pyDANT": {
+   "found": 125,
+   "made": 136
+  },
+  "DeepUnitMatch": {
+   "found": 156,
+   "made": 195
+  }
+ },
+ {
+  "group": "Relabelled",
+  "test": "AL032",
+  "tp": 3266,
+  "sessions": 12,
+  "SLT_Tracker (v1)": {
+   "found": 3196,
+   "made": 3205
+  },
+  "UnitMatch + SLT": {
+   "found": 3147,
+   "made": 3183
+  },
+  "pyDANT + SLT": {
+   "found": 3119,
+   "made": 3125
+  },
+  "DeepUnitMatch + SLT": {
+   "found": 3196,
+   "made": 3228
+  },
+  "UnitMatch": {
+   "found": 3024,
+   "made": 3063
+  },
+  "pyDANT": {
+   "found": 3042,
+   "made": 3049
+  },
+  "DeepUnitMatch": {
+   "found": 3118,
+   "made": 3152
+  }
+ },
+ {
+  "group": "Relabelled",
+  "test": "AL031",
+  "tp": 921,
+  "sessions": 13,
+  "SLT_Tracker (v1)": {
+   "found": 914,
+   "made": 916
+  },
+  "UnitMatch + SLT": {
+   "found": 892,
+   "made": 895
+  },
+  "pyDANT + SLT": {
+   "found": 900,
+   "made": 901
+  },
+  "DeepUnitMatch + SLT": {
+   "found": 909,
+   "made": 911
+  },
+  "UnitMatch": {
+   "found": 866,
+   "made": 870
+  },
+  "pyDANT": {
+   "found": 894,
+   "made": 895
+  },
+  "DeepUnitMatch": {
+   "found": 893,
+   "made": 895
+  }
+ },
+ {
+  "group": "Relabelled",
+  "test": "AL036",
+  "tp": 1951,
+  "sessions": 15,
+  "SLT_Tracker (v1)": {
+   "found": 1941,
+   "made": 1942
+  },
+  "UnitMatch + SLT": {
+   "found": 1905,
+   "made": 1910
+  },
+  "pyDANT + SLT": {
+   "found": 1908,
+   "made": 1908
+  },
+  "DeepUnitMatch + SLT": {
+   "found": 1942,
+   "made": 1946
+  },
+  "UnitMatch": {
+   "found": 1833,
+   "made": 1839
+  },
+  "pyDANT": {
+   "found": 1878,
+   "made": 1878
+  },
+  "DeepUnitMatch": {
+   "found": 1925,
+   "made": 1931
+  }
+ },
+ {
+  "group": "Relabelled",
+  "test": "MEArec",
+  "tp": 1363,
+  "sessions": 4,
+  "SLT_Tracker (v1)": {
+   "found": 1270,
+   "made": 1287
+  },
+  "UnitMatch + SLT": {
+   "found": 1313,
+   "made": 1329
+  },
+  "pyDANT + SLT": {
+   "found": 1348,
+   "made": 1348
+  },
+  "DeepUnitMatch + SLT": {
+   "found": 1342,
+   "made": 1354
+  },
+  "UnitMatch": {
+   "found": 1284,
+   "made": 1307
+  },
+  "pyDANT": {
+   "found": 1340,
+   "made": 1340
+  },
+  "DeepUnitMatch": {
+   "found": 1302,
+   "made": 1322
+  }
+ },
+ {
+  "group": "Relabelled",
+  "test": "Extra-motion",
+  "tp": 628,
+  "sessions": 6,
+  "SLT_Tracker (v1)": {
+   "found": 538,
+   "made": 555
+  },
+  "UnitMatch + SLT": {
+   "found": 523,
+   "made": 542
+  },
+  "pyDANT + SLT": {
+   "found": 530,
+   "made": 530
+  },
+  "DeepUnitMatch + SLT": {
+   "found": 520,
+   "made": 534
+  },
+  "UnitMatch": {
+   "found": 485,
+   "made": 506
+  },
+  "pyDANT": {
+   "found": 488,
+   "made": 488
+  },
+  "DeepUnitMatch": {
+   "found": 468,
+   "made": 477
+  }
+ }
+]

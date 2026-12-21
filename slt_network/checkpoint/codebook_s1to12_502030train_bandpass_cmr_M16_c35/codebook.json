@@ -1,0 +1,73 @@
+{
+ "created": "extract_codebook_al032.py",
+ "source": "am15577 NN/v4 init_temporal, imported unmodified",
+ "source_sha256": {
+  "v4_init.py": "ef53f147d6a1c052ac4d714b9c28c1dbaff960df8b16781e24b9c823f3082cd6",
+  "slt_temporal.py": "9892b432a1c340beab035eb58c9c89090d1059c3e887bbf5b329fba7ba3dcaf5",
+  "diagnostics.py": "1315cc41ed7408dcbce4c15d59411d08f96f91ec6deb1a1a233e9338facefd4c",
+  "sltnn/data.py": "d4038270e45307df1dbb652fcfbd53c00dc078c4aa5641ce9f9b0d14b2bcd19a"
+ },
+ "mode": "bandpass_cmr",
+ "sessions": [
+  "AL032_2019-11-21",
+  "AL032_2019-11-22",
+  "AL032_2019-12-03",
+  "AL032_2019-12-13",
+  "AL032_2020-01-07",
+  "AL032_2020-01-16",
+  "AL032_2020-02-04",
+  "AL032_2020-02-19",
+  "AL032_2020-03-06",
+  "AL032_2020-03-19",
+  "AL032_2020-03-31",
+  "AL032_2020-06-03"
+ ],
+ "n_pooled": 49371491,
+ "n_fit": 200000,
+ "per_session_fit": [
+  13380,
+  12839,
+  15221,
+  16621,
+  18756,
+  16762,
+  20686,
+  17567,
+  18992,
+  18581,
+  19180,
+  11415
+ ],
+ "good_units_only": true,
+ "M": 16,
+ "k_common": 11,
+ "k_rare": 5,
+ "cone_deg": 35.0,
+ "seed": 0,
+ "t_ref": 44,
+ "numpy_version": "1.26.4",
+ "torch_version": "2.10.0+cu128",
+ "python": "/scratch/tjv235/conda_backup/.conda/envs/my_writable_env/bin/python",
+ "his_src": "/scratch/tjv235/lab_research/fall_2026/ICLR_push/al032_NN/vendor/nn4_v4_43c256bc4b42",
+ "split_dir": "/scratch/tjv235/lab_research/fall_2026/ICLR_push/al032_NN/runs/splits/AL032_s1to12_time_502030_gap10",
+ "split_fingerprint": "012d790c3a929cb6037ddd4a26a9474269d0e41608c482647e123a55eb373def",
+ "split_block": "train",
+ "n_pool": [
+  3392,
+  196608
+ ],
+ "common_polarity": "hyperpolarizing",
+ "k_per_mother": [
+  5,
+  11
+ ],
+ "eff_rank": 2.149566034185576,
+ "mean_abs_cos": 0.7840245876508606,
+ "max_abs_cos": 0.9811972635080344,
+ "n_near_duplicate_pairs": 0,
+ "n_compound": 0,
+ "compound_ids": [],
+ "n_phi_compound": 0,
+ "cone_clamped_frac": 0.25,
+ "cone_angle_mean_deg": 27.021303320269293
+}

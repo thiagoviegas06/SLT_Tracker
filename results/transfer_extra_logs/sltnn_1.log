@@ -1,0 +1,11 @@
+compat: registered kernel 'monopole_id' as an alias of 'monopole' (exact for dictionaries with mu_z == 0; see ibl_codebook_compat.py)
+/scratch/tjv235/lab_research/fall_2026/ICLR_push/al032_NN/vendor/nn4_v4_43c256bc4b42/v4_model.py:183: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=cfg.n_layers)
+[slt] mearec_dur600s h2 runs: 1,024/297,698 (2s)
+[slt] mearec_dur600s h2 runs: 103,424/297,698 (16s)
+[slt] mearec_dur600s h2 runs: 205,824/297,698 (29s)
+[slt] mearec_dur600s h2: 297,698 spikes, VE 0.795, support 3.98/4 (43s) -> /scratch/tjv235/lab_research/fall_2026/ICLR_push/SLT_Tracker/ExtraDatasets_GT/runs/mearec_dur600s/h2/stage/slt_nnv4.npz
+[slt] mearec_dur600s h2 runs: 1,024/288,221 (2s)
+[slt] mearec_dur600s h2 runs: 103,424/288,221 (16s)
+[slt] mearec_dur600s h2 runs: 205,824/288,221 (30s)
+[slt] mearec_dur600s h2: 288,221 spikes, VE 0.786, support 3.98/4 (42s) -> /scratch/tjv235/lab_research/fall_2026/ICLR_push/SLT_Tracker/ExtraDatasets_GT/relabel/runs/mearec_dur600s/h2/stage/slt_nnv4.npz

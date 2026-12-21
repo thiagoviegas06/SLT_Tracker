@@ -1,0 +1,166 @@
+day,method,certain_pairs,found,wrong,no_partner_units,no_partner_matched
+2019-11-21,UnitMatch,111,99,0,10,1
+2019-11-21,UnitMatch + SLT,111,105,0,10,1
+2019-11-21,pyDANT,111,82,0,10,1
+2019-11-21,pyDANT + SLT,111,89,0,10,1
+2019-11-21,ours,111,111,0,10,1
+2019-11-21,"Ours, no range rule",111,111,0,10,1
+2019-11-21,"Ours, no range rule + SLT network",111,111,0,10,1
+2019-11-21,DeepUnitMatch,111,100,1,10,0
+2019-11-21,DeepUnitMatch + SLT,111,111,0,10,1
+2019-11-21,"DeepUnitMatch, held-out model",111,95,1,10,0
+2019-11-21,"DeepUnitMatch, held-out model + SLT",111,110,1,10,1
+2019-11-21,"Ours, no range rule, DREDge",111,111,0,10,1
+2019-11-21,"Ours, no range rule + SLT network, DREDge",111,111,0,10,1
+2019-11-21,"Ours, fragment-aware rules, DREDge",111,111,0,10,1
+2019-11-21,"Ours, fragment-aware rules + SLT network, DREDge",111,111,0,10,1
+2019-11-22,UnitMatch,106,93,1,16,1
+2019-11-22,UnitMatch + SLT,106,104,0,16,1
+2019-11-22,pyDANT,106,74,0,16,1
+2019-11-22,pyDANT + SLT,106,84,0,16,1
+2019-11-22,ours,106,106,0,16,1
+2019-11-22,"Ours, no range rule",106,106,0,16,4
+2019-11-22,"Ours, no range rule + SLT network",106,106,0,16,4
+2019-11-22,DeepUnitMatch,106,86,0,16,1
+2019-11-22,DeepUnitMatch + SLT,106,104,0,16,1
+2019-11-22,"DeepUnitMatch, held-out model",106,81,1,16,1
+2019-11-22,"DeepUnitMatch, held-out model + SLT",106,105,0,16,1
+2019-11-22,"Ours, no range rule, DREDge",106,106,0,16,4
+2019-11-22,"Ours, no range rule + SLT network, DREDge",106,106,0,16,4
+2019-11-22,"Ours, fragment-aware rules, DREDge",106,106,0,16,1
+2019-11-22,"Ours, fragment-aware rules + SLT network, DREDge",106,106,0,16,2
+2019-12-03,UnitMatch,113,100,4,14,1
+2019-12-03,UnitMatch + SLT,113,107,2,14,1
+2019-12-03,pyDANT,113,89,0,14,1
+2019-12-03,pyDANT + SLT,113,96,0,14,1
+2019-12-03,ours,113,113,0,14,1
+2019-12-03,"Ours, no range rule",113,113,0,14,1
+2019-12-03,"Ours, no range rule + SLT network",113,113,0,14,2
+2019-12-03,DeepUnitMatch,113,101,2,14,3
+2019-12-03,DeepUnitMatch + SLT,113,113,4,14,3
+2019-12-03,"DeepUnitMatch, held-out model",113,93,2,14,2
+2019-12-03,"DeepUnitMatch, held-out model + SLT",113,112,3,14,3
+2019-12-03,"Ours, no range rule, DREDge",113,113,0,14,1
+2019-12-03,"Ours, no range rule + SLT network, DREDge",113,113,0,14,2
+2019-12-03,"Ours, fragment-aware rules, DREDge",113,113,0,14,1
+2019-12-03,"Ours, fragment-aware rules + SLT network, DREDge",113,113,0,14,1
+2019-12-13,UnitMatch,113,101,1,14,0
+2019-12-13,UnitMatch + SLT,113,110,1,14,0
+2019-12-13,pyDANT,113,90,0,14,0
+2019-12-13,pyDANT + SLT,113,94,0,14,0
+2019-12-13,ours,113,113,0,14,1
+2019-12-13,"Ours, no range rule",113,113,0,14,2
+2019-12-13,"Ours, no range rule + SLT network",113,113,0,14,2
+2019-12-13,DeepUnitMatch,113,93,0,14,0
+2019-12-13,DeepUnitMatch + SLT,113,111,0,14,0
+2019-12-13,"DeepUnitMatch, held-out model",113,89,0,14,0
+2019-12-13,"DeepUnitMatch, held-out model + SLT",113,111,0,14,1
+2019-12-13,"Ours, no range rule, DREDge",113,113,0,14,2
+2019-12-13,"Ours, no range rule + SLT network, DREDge",113,113,0,14,2
+2019-12-13,"Ours, fragment-aware rules, DREDge",113,113,0,14,2
+2019-12-13,"Ours, fragment-aware rules + SLT network, DREDge",113,113,0,14,2
+2020-01-07,UnitMatch,140,131,3,14,3
+2020-01-07,UnitMatch + SLT,140,136,5,14,3
+2020-01-07,pyDANT,140,115,0,14,2
+2020-01-07,pyDANT + SLT,140,118,0,14,2
+2020-01-07,ours,140,136,0,14,4
+2020-01-07,"Ours, no range rule",140,139,1,14,8
+2020-01-07,"Ours, no range rule + SLT network",140,139,1,14,8
+2020-01-07,DeepUnitMatch,140,116,2,14,3
+2020-01-07,DeepUnitMatch + SLT,140,138,1,14,5
+2020-01-07,"DeepUnitMatch, held-out model",140,122,4,14,4
+2020-01-07,"DeepUnitMatch, held-out model + SLT",140,138,2,14,5
+2020-01-07,"Ours, no range rule, DREDge",140,139,1,14,8
+2020-01-07,"Ours, no range rule + SLT network, DREDge",140,139,1,14,9
+2020-01-07,"Ours, fragment-aware rules, DREDge",140,138,1,14,6
+2020-01-07,"Ours, fragment-aware rules + SLT network, DREDge",140,138,1,14,6
+2020-01-16,UnitMatch,142,132,3,10,2
+2020-01-16,UnitMatch + SLT,142,138,4,10,2
+2020-01-16,pyDANT,142,116,0,10,1
+2020-01-16,pyDANT + SLT,142,124,0,10,1
+2020-01-16,ours,142,142,0,10,2
+2020-01-16,"Ours, no range rule",142,142,0,10,2
+2020-01-16,"Ours, no range rule + SLT network",142,142,0,10,2
+2020-01-16,DeepUnitMatch,142,121,3,10,1
+2020-01-16,DeepUnitMatch + SLT,142,142,3,10,2
+2020-01-16,"DeepUnitMatch, held-out model",142,119,4,10,0
+2020-01-16,"DeepUnitMatch, held-out model + SLT",142,140,4,10,2
+2020-01-16,"Ours, no range rule, DREDge",142,142,0,10,2
+2020-01-16,"Ours, no range rule + SLT network, DREDge",142,142,0,10,2
+2020-01-16,"Ours, fragment-aware rules, DREDge",142,142,0,10,2
+2020-01-16,"Ours, fragment-aware rules + SLT network, DREDge",142,142,0,10,2
+2020-02-04,UnitMatch,136,130,4,18,1
+2020-02-04,UnitMatch + SLT,136,133,2,18,1
+2020-02-04,pyDANT,136,102,0,18,1
+2020-02-04,pyDANT + SLT,136,115,0,18,0
+2020-02-04,ours,136,136,0,18,1
+2020-02-04,"Ours, no range rule",136,136,0,18,2
+2020-02-04,"Ours, no range rule + SLT network",136,136,0,18,2
+2020-02-04,DeepUnitMatch,136,123,0,18,0
+2020-02-04,DeepUnitMatch + SLT,136,135,0,18,0
+2020-02-04,"DeepUnitMatch, held-out model",136,118,0,18,0
+2020-02-04,"DeepUnitMatch, held-out model + SLT",136,135,1,18,0
+2020-02-04,"Ours, no range rule, DREDge",136,136,0,18,2
+2020-02-04,"Ours, no range rule + SLT network, DREDge",136,136,0,18,2
+2020-02-04,"Ours, fragment-aware rules, DREDge",136,136,0,18,2
+2020-02-04,"Ours, fragment-aware rules + SLT network, DREDge",136,136,0,18,2
+2020-02-19,UnitMatch,137,128,1,12,2
+2020-02-19,UnitMatch + SLT,137,134,2,12,2
+2020-02-19,pyDANT,137,114,0,12,0
+2020-02-19,pyDANT + SLT,137,118,0,12,0
+2020-02-19,ours,137,137,0,12,1
+2020-02-19,"Ours, no range rule",137,137,0,12,2
+2020-02-19,"Ours, no range rule + SLT network",137,137,0,12,2
+2020-02-19,DeepUnitMatch,137,118,1,12,0
+2020-02-19,DeepUnitMatch + SLT,137,136,0,12,2
+2020-02-19,"DeepUnitMatch, held-out model",137,114,0,12,0
+2020-02-19,"DeepUnitMatch, held-out model + SLT",137,136,0,12,2
+2020-02-19,"Ours, no range rule, DREDge",137,137,0,12,2
+2020-02-19,"Ours, no range rule + SLT network, DREDge",137,137,0,12,2
+2020-02-19,"Ours, fragment-aware rules, DREDge",137,137,0,12,1
+2020-02-19,"Ours, fragment-aware rules + SLT network, DREDge",137,137,0,12,1
+2020-03-06,UnitMatch,133,119,0,10,0
+2020-03-06,UnitMatch + SLT,133,127,1,10,0
+2020-03-06,pyDANT,133,107,0,10,0
+2020-03-06,pyDANT + SLT,133,111,0,10,0
+2020-03-06,ours,133,132,0,10,0
+2020-03-06,"Ours, no range rule",133,132,0,10,1
+2020-03-06,"Ours, no range rule + SLT network",133,132,0,10,1
+2020-03-06,DeepUnitMatch,133,117,7,10,0
+2020-03-06,DeepUnitMatch + SLT,133,129,2,10,0
+2020-03-06,"DeepUnitMatch, held-out model",133,113,7,10,0
+2020-03-06,"DeepUnitMatch, held-out model + SLT",133,130,2,10,0
+2020-03-06,"Ours, no range rule, DREDge",133,132,0,10,1
+2020-03-06,"Ours, no range rule + SLT network, DREDge",133,132,0,10,1
+2020-03-06,"Ours, fragment-aware rules, DREDge",133,132,0,10,0
+2020-03-06,"Ours, fragment-aware rules + SLT network, DREDge",133,132,0,10,1
+2020-03-31,UnitMatch,139,117,5,16,3
+2020-03-31,UnitMatch + SLT,139,129,5,16,3
+2020-03-31,pyDANT,139,105,0,16,0
+2020-03-31,pyDANT + SLT,139,114,0,16,0
+2020-03-31,ours,139,139,0,16,5
+2020-03-31,"Ours, no range rule",139,139,0,16,6
+2020-03-31,"Ours, no range rule + SLT network",139,139,0,16,6
+2020-03-31,DeepUnitMatch,139,126,1,16,4
+2020-03-31,DeepUnitMatch + SLT,139,137,3,16,4
+2020-03-31,"DeepUnitMatch, held-out model",139,127,1,16,4
+2020-03-31,"DeepUnitMatch, held-out model + SLT",139,137,5,16,4
+2020-03-31,"Ours, no range rule, DREDge",139,139,0,16,6
+2020-03-31,"Ours, no range rule + SLT network, DREDge",139,139,0,16,6
+2020-03-31,"Ours, fragment-aware rules, DREDge",139,139,0,16,6
+2020-03-31,"Ours, fragment-aware rules + SLT network, DREDge",139,139,0,16,6
+2020-06-03,UnitMatch,97,93,1,8,2
+2020-06-03,UnitMatch + SLT,97,96,2,8,3
+2020-06-03,pyDANT,97,82,0,8,2
+2020-06-03,pyDANT + SLT,97,83,0,8,1
+2020-06-03,ours,97,96,0,8,2
+2020-06-03,"Ours, no range rule",97,96,0,8,2
+2020-06-03,"Ours, no range rule + SLT network",97,96,0,8,2
+2020-06-03,DeepUnitMatch,97,91,3,8,1
+2020-06-03,DeepUnitMatch + SLT,97,97,3,8,3
+2020-06-03,"DeepUnitMatch, held-out model",97,81,2,8,1
+2020-06-03,"DeepUnitMatch, held-out model + SLT",97,97,2,8,2
+2020-06-03,"Ours, no range rule, DREDge",97,96,0,8,2
+2020-06-03,"Ours, no range rule + SLT network, DREDge",97,96,0,8,2
+2020-06-03,"Ours, fragment-aware rules, DREDge",97,96,0,8,2
+2020-06-03,"Ours, fragment-aware rules + SLT network, DREDge",97,96,0,8,2

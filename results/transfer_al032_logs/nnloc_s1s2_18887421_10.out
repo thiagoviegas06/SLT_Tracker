@@ -1,0 +1,39 @@
+host cs680.hpc.nyu.edu  Wed Sep 30 14:40:48 EDT 2026  job 18887421_10  net=scale_s1to12_502030_search_s1 chunk=10/12
+pooled: ksfrozen_al032_12sess_bandpass_cmr_good_shankall  49,371,491 spikes  shank=all  sessions=12  good_only=True
+NN4 source: /scratch/tjv235/lab_research/fall_2026/ICLR_push/al032_NN/vendor/nn4_v4_43c256bc4b42
+compat: registered kernel 'monopole_id' as an alias of 'monopole' (exact for dictionaries with mu_z == 0; see ibl_codebook_compat.py)
+dictionary lrn512_ksfrozen_al032_12sess_shankall_good_exp_M8_kmeans_mpfix: 512 candidates x 47 channel configs, kernel exp, fingerprint 111e6f13b9a2ae00…
+channel lookup: matches channel_slot_ids.npy (all 384 rows)
+geometry: AL032 (NP2.0) peak-frame neighbourhood x [-32,32] y [-60,60] um
+          trained on NP1.0      peak-frame neighbourhood x [-48,48] y [-80,80] um
+   ⚠️  the geometry embedding is being evaluated OFF-DISTRIBUTION. geom_scale is a fixed
+       physical scale by design, so the pitch difference reaches the network undistorted --
+       which is intended, but untested for NP2.0.
+  v4 checkpoint: cycle 12 step 48000 teach='none' M=16
+  dictionary lrn512_ksfrozen_al032_12sess_shankall_good_exp_M8_kmeans_mpfix: 512 atoms, 512 DISTINCT positions -- this is the model's entire spatial resolution
+measured VAR = 3.918185e-01
+chunk 10/12: rows 41,142,909..45,257,200  4,114,291 spikes  device cpu
+    1,024/4,114,291 61s
+    205,824/4,114,291 74s
+    410,624/4,114,291 86s
+    615,424/4,114,291 98s
+    820,224/4,114,291 110s
+    1,025,024/4,114,291 122s
+    1,229,824/4,114,291 133s
+    1,434,624/4,114,291 145s
+    1,639,424/4,114,291 156s
+    1,844,224/4,114,291 168s
+    2,049,024/4,114,291 180s
+    2,253,824/4,114,291 192s
+    2,458,624/4,114,291 203s
+    2,663,424/4,114,291 214s
+    2,868,224/4,114,291 226s
+    3,073,024/4,114,291 237s
+    3,277,824/4,114,291 248s
+    3,482,624/4,114,291 259s
+    3,687,424/4,114,291 270s
+    3,892,224/4,114,291 282s
+    4,097,024/4,114,291 293s
+
+nMSE(chunk) 0.19028  VE 0.80496  support_mean 4.00/4  349s
+wrote /scratch/tjv235/lab_research/fall_2026/ICLR_push/al032_NN/runs/ksfrozen_al032_12sess_bandpass_cmr_good_shankall/parts_nnv4_scale_s1to12_502030_search_s1/mpart_nnv4_scale_s1to12_502030_search_s1_010of012.npz

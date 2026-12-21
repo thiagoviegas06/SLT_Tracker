@@ -1,0 +1,96 @@
+{
+ "Real animals": {
+  "true_pairs": 8780,
+  "rows": [
+   {
+    "m": "SLT_Tracker (v1)",
+    "found": 8679,
+    "acc": 99.23393551337755,
+    "wrong": 67
+   },
+   {
+    "m": "DeepUnitMatch + SLT",
+    "found": 8664,
+    "acc": 98.5665529010239,
+    "wrong": 126
+   },
+   {
+    "m": "UnitMatch + SLT",
+    "found": 8506,
+    "acc": 98.64316363214658,
+    "wrong": 117
+   },
+   {
+    "m": "DeepUnitMatch",
+    "found": 8208,
+    "acc": 98.55907780979827,
+    "wrong": 120
+   },
+   {
+    "m": "UnitMatch",
+    "found": 8164,
+    "acc": 98.51574755641366,
+    "wrong": 123
+   },
+   {
+    "m": "pyDANT + SLT",
+    "found": 8143,
+    "acc": 99.75499203724121,
+    "wrong": 20
+   },
+   {
+    "m": "pyDANT",
+    "found": 7869,
+    "acc": 99.683303775019,
+    "wrong": 25
+   }
+  ]
+ },
+ "Simulated": {
+  "true_pairs": 2833,
+  "rows": [
+   {
+    "m": "DeepUnitMatch + SLT",
+    "found": 2648,
+    "acc": 95.3203743700504,
+    "wrong": 130
+   },
+   {
+    "m": "UnitMatch + SLT",
+    "found": 2631,
+    "acc": 94.40258342303552,
+    "wrong": 156
+   },
+   {
+    "m": "SLT_Tracker (v1)",
+    "found": 2593,
+    "acc": 95.47128129602356,
+    "wrong": 123
+   },
+   {
+    "m": "UnitMatch",
+    "found": 2530,
+    "acc": 94.01709401709402,
+    "wrong": 161
+   },
+   {
+    "m": "DeepUnitMatch",
+    "found": 2514,
+    "acc": 95.44419134396355,
+    "wrong": 120
+   },
+   {
+    "m": "pyDANT + SLT",
+    "found": 2513,
+    "acc": 99.21042242400316,
+    "wrong": 20
+   },
+   {
+    "m": "pyDANT",
+    "found": 2451,
+    "acc": 99.27095990279466,
+    "wrong": 18
+   }
+  ]
+ }
+}

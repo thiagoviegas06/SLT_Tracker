@@ -1,0 +1,532 @@
+[
+ {
+  "group": "Re-sort",
+  "test": "AL032",
+  "sessions": 11,
+  "UnitMatch": {
+   "without": {
+    "tp": 1367,
+    "found": 1243,
+    "made": 1282,
+    "recall": 90.92904169714704,
+    "acc": 96.9578783151326
+   },
+   "with_slt": {
+    "tp": 1367,
+    "found": 1319,
+    "made": 1360,
+    "recall": 96.48866130212143,
+    "acc": 96.98529411764706
+   },
+   "recall_gain": 5.559619604974387,
+   "acc_change": 0.027415802514454413,
+   "gain_ci95": [
+    4.247862433064026,
+    6.971953815918769
+   ],
+   "sessions_up": 11,
+   "sessions_down": 0
+  },
+  "pyDANT": {
+   "without": {
+    "tp": 1367,
+    "found": 1076,
+    "made": 1085,
+    "recall": 78.7125091441112,
+    "acc": 99.17050691244239
+   },
+   "with_slt": {
+    "tp": 1367,
+    "found": 1146,
+    "made": 1153,
+    "recall": 83.83321141185077,
+    "acc": 99.39288811795316
+   },
+   "recall_gain": 5.120702267739574,
+   "acc_change": 0.22238120551077145,
+   "gain_ci95": [
+    3.5662244634254625,
+    6.711928478485215
+   ],
+   "sessions_up": 11,
+   "sessions_down": 0
+  }
+ },
+ {
+  "group": "Re-sort",
+  "test": "AL031",
+  "sessions": 13,
+  "UnitMatch": {
+   "without": {
+    "tp": 445,
+    "found": 417,
+    "made": 429,
+    "recall": 93.70786516853933,
+    "acc": 97.2027972027972
+   },
+   "with_slt": {
+    "tp": 445,
+    "found": 428,
+    "made": 437,
+    "recall": 96.17977528089888,
+    "acc": 97.94050343249428
+   },
+   "recall_gain": 2.471910112359552,
+   "acc_change": 0.737706229697082,
+   "gain_ci95": [
+    1.138823031110698,
+    3.8217668235945728
+   ],
+   "sessions_up": 7,
+   "sessions_down": 0
+  },
+  "pyDANT": {
+   "without": {
+    "tp": 445,
+    "found": 365,
+    "made": 369,
+    "recall": 82.02247191011236,
+    "acc": 98.9159891598916
+   },
+   "with_slt": {
+    "tp": 445,
+    "found": 388,
+    "made": 391,
+    "recall": 87.19101123595506,
+    "acc": 99.23273657289002
+   },
+   "recall_gain": 5.168539325842701,
+   "acc_change": 0.31674741299842424,
+   "gain_ci95": [
+    1.6948129042823221,
+    9.090909090909092
+   ],
+   "sessions_up": 9,
+   "sessions_down": 1
+  }
+ },
+ {
+  "group": "Re-sort",
+  "test": "AL036",
+  "sessions": 15,
+  "UnitMatch": {
+   "without": {
+    "tp": 830,
+    "found": 781,
+    "made": 804,
+    "recall": 94.09638554216868,
+    "acc": 97.13930348258707
+   },
+   "with_slt": {
+    "tp": 830,
+    "found": 815,
+    "made": 838,
+    "recall": 98.19277108433735,
+    "acc": 97.25536992840095
+   },
+   "recall_gain": 4.096385542168676,
+   "acc_change": 0.11606644581388537,
+   "gain_ci95": [
+    2.5739907449466273,
+    5.579935098043381
+   ],
+   "sessions_up": 12,
+   "sessions_down": 0
+  },
+  "pyDANT": {
+   "without": {
+    "tp": 830,
+    "found": 614,
+    "made": 618,
+    "recall": 73.97590361445783,
+    "acc": 99.35275080906149
+   },
+   "with_slt": {
+    "tp": 830,
+    "found": 682,
+    "made": 685,
+    "recall": 82.16867469879519,
+    "acc": 99.56204379562044
+   },
+   "recall_gain": 8.192771084337352,
+   "acc_change": 0.20929298655894968,
+   "gain_ci95": [
+    5.133883086205425,
+    11.028576069705265
+   ],
+   "sessions_up": 14,
+   "sessions_down": 1
+  }
+ },
+ {
+  "group": "Re-sort",
+  "test": "MEArec",
+  "sessions": 4,
+  "UnitMatch": {
+   "without": {
+    "tp": 617,
+    "found": 581,
+    "made": 640,
+    "recall": 94.16531604538088,
+    "acc": 90.78125
+   },
+   "with_slt": {
+    "tp": 617,
+    "found": 596,
+    "made": 659,
+    "recall": 96.59643435980551,
+    "acc": 90.44006069802731
+   },
+   "recall_gain": 2.431118314424637,
+   "acc_change": -0.3411893019726904,
+   "gain_ci95": [
+    0.7207207207207207,
+    3.7313432835820897
+   ],
+   "sessions_up": 3,
+   "sessions_down": 0
+  },
+  "pyDANT": {
+   "without": {
+    "tp": 617,
+    "found": 498,
+    "made": 505,
+    "recall": 80.71312803889789,
+    "acc": 98.61386138613861
+   },
+   "with_slt": {
+    "tp": 617,
+    "found": 509,
+    "made": 516,
+    "recall": 82.49594813614263,
+    "acc": 98.64341085271317
+   },
+   "recall_gain": 1.7828200972447377,
+   "acc_change": 0.02954946657456503,
+   "gain_ci95": [
+    0.15822784810126583,
+    3.6363636363636362
+   ],
+   "sessions_up": 3,
+   "sessions_down": 1
+  }
+ },
+ {
+  "group": "Re-sort",
+  "test": "Extra-motion",
+  "sessions": 5,
+  "UnitMatch": {
+   "without": {
+    "tp": 225,
+    "found": 180,
+    "made": 238,
+    "recall": 80.0,
+    "acc": 75.63025210084034
+   },
+   "with_slt": {
+    "tp": 225,
+    "found": 199,
+    "made": 257,
+    "recall": 88.44444444444444,
+    "acc": 77.43190661478599
+   },
+   "recall_gain": 8.444444444444443,
+   "acc_change": 1.8016545139456497,
+   "gain_ci95": [
+    5.594405594405594,
+    15.126050420168067
+   ],
+   "sessions_up": 5,
+   "sessions_down": 0
+  },
+  "pyDANT": {
+   "without": {
+    "tp": 225,
+    "found": 125,
+    "made": 136,
+    "recall": 55.55555555555556,
+    "acc": 91.91176470588235
+   },
+   "with_slt": {
+    "tp": 225,
+    "found": 126,
+    "made": 139,
+    "recall": 56.0,
+    "acc": 90.64748201438849
+   },
+   "recall_gain": 0.44444444444444287,
+   "acc_change": -1.264282691493861,
+   "gain_ci95": [
+    -3.867403314917127,
+    3.5573122529644268
+   ],
+   "sessions_up": 2,
+   "sessions_down": 3
+  }
+ },
+ {
+  "group": "Relabelled",
+  "test": "AL032",
+  "sessions": 12,
+  "UnitMatch": {
+   "without": {
+    "tp": 3266,
+    "found": 3024,
+    "made": 3063,
+    "recall": 92.59032455603185,
+    "acc": 98.72673849167482
+   },
+   "with_slt": {
+    "tp": 3266,
+    "found": 3147,
+    "made": 3183,
+    "recall": 96.35639926515616,
+    "acc": 98.86899151743638
+   },
+   "recall_gain": 3.766074709124311,
+   "acc_change": 0.14225302576156196,
+   "gain_ci95": [
+    2.6678650483307282,
+    5.0223797724628705
+   ],
+   "sessions_up": 12,
+   "sessions_down": 0
+  },
+  "pyDANT": {
+   "without": {
+    "tp": 3266,
+    "found": 3042,
+    "made": 3049,
+    "recall": 93.14145744029393,
+    "acc": 99.77041653000984
+   },
+   "with_slt": {
+    "tp": 3266,
+    "found": 3119,
+    "made": 3125,
+    "recall": 95.4990814451929,
+    "acc": 99.808
+   },
+   "recall_gain": 2.357624004898966,
+   "acc_change": 0.03758346999016737,
+   "gain_ci95": [
+    1.3398823342591626,
+    3.538783874427294
+   ],
+   "sessions_up": 11,
+   "sessions_down": 1
+  }
+ },
+ {
+  "group": "Relabelled",
+  "test": "AL031",
+  "sessions": 13,
+  "UnitMatch": {
+   "without": {
+    "tp": 921,
+    "found": 866,
+    "made": 870,
+    "recall": 94.02823018458197,
+    "acc": 99.54022988505747
+   },
+   "with_slt": {
+    "tp": 921,
+    "found": 892,
+    "made": 895,
+    "recall": 96.85124864277958,
+    "acc": 99.66480446927375
+   },
+   "recall_gain": 2.823018458197609,
+   "acc_change": 0.12457458421627621,
+   "gain_ci95": [
+    1.5677199219926379,
+    4.203591514349516
+   ],
+   "sessions_up": 10,
+   "sessions_down": 0
+  },
+  "pyDANT": {
+   "without": {
+    "tp": 921,
+    "found": 894,
+    "made": 895,
+    "recall": 97.06840390879479,
+    "acc": 99.88826815642459
+   },
+   "with_slt": {
+    "tp": 921,
+    "found": 900,
+    "made": 901,
+    "recall": 97.71986970684038,
+    "acc": 99.88901220865705
+   },
+   "recall_gain": 0.6514657980455922,
+   "acc_change": 0.0007440522324628773,
+   "gain_ci95": [
+    0.0,
+    1.511389475117435
+   ],
+   "sessions_up": 5,
+   "sessions_down": 1
+  }
+ },
+ {
+  "group": "Relabelled",
+  "test": "AL036",
+  "sessions": 15,
+  "UnitMatch": {
+   "without": {
+    "tp": 1951,
+    "found": 1833,
+    "made": 1839,
+    "recall": 93.95181957970271,
+    "acc": 99.67373572593802
+   },
+   "with_slt": {
+    "tp": 1951,
+    "found": 1905,
+    "made": 1910,
+    "recall": 97.64223475140953,
+    "acc": 99.73821989528795
+   },
+   "recall_gain": 3.6904151717068174,
+   "acc_change": 0.06448416934993872,
+   "gain_ci95": [
+    2.426924439345208,
+    5.143760554299927
+   ],
+   "sessions_up": 15,
+   "sessions_down": 0
+  },
+  "pyDANT": {
+   "without": {
+    "tp": 1951,
+    "found": 1878,
+    "made": 1878,
+    "recall": 96.25832906201947,
+    "acc": 100.0
+   },
+   "with_slt": {
+    "tp": 1951,
+    "found": 1908,
+    "made": 1908,
+    "recall": 97.79600205023065,
+    "acc": 100.0
+   },
+   "recall_gain": 1.5376729882111846,
+   "acc_change": 0.0,
+   "gain_ci95": [
+    0.40979424556707933,
+    2.7898306623472187
+   ],
+   "sessions_up": 8,
+   "sessions_down": 3
+  }
+ },
+ {
+  "group": "Relabelled",
+  "test": "MEArec",
+  "sessions": 4,
+  "UnitMatch": {
+   "without": {
+    "tp": 1363,
+    "found": 1284,
+    "made": 1307,
+    "recall": 94.2039618488628,
+    "acc": 98.24024483550114
+   },
+   "with_slt": {
+    "tp": 1363,
+    "found": 1313,
+    "made": 1329,
+    "recall": 96.33162142333089,
+    "acc": 98.79608728367194
+   },
+   "recall_gain": 2.1276595744680833,
+   "acc_change": 0.5558424481707931,
+   "gain_ci95": [
+    1.4423076923076923,
+    3.1161473087818696
+   ],
+   "sessions_up": 4,
+   "sessions_down": 0
+  },
+  "pyDANT": {
+   "without": {
+    "tp": 1363,
+    "found": 1340,
+    "made": 1340,
+    "recall": 98.3125458547322,
+    "acc": 100.0
+   },
+   "with_slt": {
+    "tp": 1363,
+    "found": 1348,
+    "made": 1348,
+    "recall": 98.89948642699926,
+    "acc": 100.0
+   },
+   "recall_gain": 0.5869405722670535,
+   "acc_change": 0.0,
+   "gain_ci95": [
+    0.14727540500736377,
+    1.0906612133606
+   ],
+   "sessions_up": 3,
+   "sessions_down": 0
+  }
+ },
+ {
+  "group": "Relabelled",
+  "test": "Extra-motion",
+  "sessions": 6,
+  "UnitMatch": {
+   "without": {
+    "tp": 628,
+    "found": 485,
+    "made": 506,
+    "recall": 77.22929936305732,
+    "acc": 95.8498023715415
+   },
+   "with_slt": {
+    "tp": 628,
+    "found": 523,
+    "made": 542,
+    "recall": 83.28025477707007,
+    "acc": 96.49446494464945
+   },
+   "recall_gain": 6.050955414012748,
+   "acc_change": 0.6446625731079507,
+   "gain_ci95": [
+    4.881656804733728,
+    7.8431372549019605
+   ],
+   "sessions_up": 6,
+   "sessions_down": 0
+  },
+  "pyDANT": {
+   "without": {
+    "tp": 628,
+    "found": 488,
+    "made": 488,
+    "recall": 77.70700636942675,
+    "acc": 100.0
+   },
+   "with_slt": {
+    "tp": 628,
+    "found": 530,
+    "made": 530,
+    "recall": 84.39490445859873,
+    "acc": 100.0
+   },
+   "recall_gain": 6.687898089171981,
+   "acc_change": 0.0,
+   "gain_ci95": [
+    2.544031311154599,
+    9.70059880239521
+   ],
+   "sessions_up": 5,
+   "sessions_down": 0
+  }
+ }
+]

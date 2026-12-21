@@ -1,0 +1,29 @@
+# Full pipeline environment (versions as used for the results). For the figures and notebook alone,
+# `requirements-figures.txt` is enough.
+name: p3-slt-tracking
+channels: [conda-forge, defaults]
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - scipy==1.17.0
+      - pandas==2.3.3
+      - matplotlib==3.10.8
+      - scikit-learn==1.7.2
+      - torch==2.10.0          # CUDA 12.8 build on NYU HPC (A100) for training; CPU is fine for inference on small sets
+      - spikeinterface==0.104.1  # DREDge motion estimation, ibl cbin reading
+      - UnitMatchPy==3.6.1
+      - ibl-neuropixel==1.10.0
+      - mtscomp==1.0.2
+      - h5py==3.15.1
+      - numba==0.58.1
+      - joblib==1.5.3
+      - tqdm==4.67.3
+      - jupyter==1.1.1
+      - nbconvert==7.17.0
+      - ipykernel==7.1.0
+# Not pip-installable here (separate environments on the cluster):
+#   pyDANT   - github.com/jiumao2/pyDANT at commit 7412405, plus baselines/pydant/slt_branch.patch (own conda env)
+#   DeepUnitMatch - from the UnitMatch repository; held-out checkpoint m6_2 (see baselines/deepunitmatch/dum_run.py)
+#   iblsorter (Kilosort 2.5) - used for the half-session re-sorts, run from a container overlay

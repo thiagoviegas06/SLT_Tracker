@@ -1,0 +1,7 @@
+compat: registered kernel 'monopole_id' as an alias of 'monopole' (exact for dictionaries with mu_z == 0; see ibl_codebook_compat.py)
+/scratch/tjv235/lab_research/fall_2026/ICLR_push/al032_NN/vendor/nn4_v4_43c256bc4b42/v4_model.py:183: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=cfg.n_layers)
+[slt] dataset3_p2 move runs: 1,024/56,558 (1s)
+[slt] dataset3_p2 move: 56,558 spikes, VE 0.704, support 4.00/4 (8s) -> /scratch/tjv235/lab_research/fall_2026/ICLR_push/SLT_Tracker/ExtraDatasets_GT/runs/dataset3_p2/move/stage/slt_nnv4.npz
+[slt] dataset3_p2 move runs: 1,024/63,844 (1s)
+[slt] dataset3_p2 move: 63,844 spikes, VE 0.689, support 4.00/4 (9s) -> /scratch/tjv235/lab_research/fall_2026/ICLR_push/SLT_Tracker/ExtraDatasets_GT/relabel/runs/dataset3_p2/move/stage/slt_nnv4.npz

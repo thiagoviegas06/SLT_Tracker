@@ -1,0 +1,181 @@
+day,method,units,matches,correct,wrong,recall,accuracy
+2019-11-21,UnitMatch,274,246,243,3,0.8869,0.9878
+2019-11-21,UnitMatch + SLT,274,265,264,1,0.9635,0.9962
+2019-11-21,pyDANT,274,247,247,0,0.9015,1.0
+2019-11-21,pyDANT + SLT,274,265,265,0,0.9672,1.0
+2019-11-21,Ours,274,273,272,1,0.9927,0.9963
+2019-11-21,"Ours, no range rule",274,273,272,1,0.9927,0.9963
+2019-11-21,"Ours, no range rule + SLT network",274,273,272,1,0.9927,0.9963
+2019-11-21,DeepUnitMatch,274,266,265,1,0.9672,0.9962
+2019-11-21,DeepUnitMatch + SLT,274,273,272,1,0.9927,0.9963
+2019-11-21,"DeepUnitMatch, held-out model",274,262,261,1,0.9526,0.9962
+2019-11-21,"DeepUnitMatch, held-out model + SLT",274,273,272,1,0.9927,0.9963
+2019-11-21,"Ours, no range rule, DREDge",274,273,272,1,0.9927,0.9963
+2019-11-21,"Ours, no range rule + SLT network, DREDge",274,273,272,1,0.9927,0.9963
+2019-11-21,"Ours, fragment-aware rules, DREDge",274,273,272,1,0.9927,0.9963
+2019-11-21,"Ours, fragment-aware rules + SLT network, DREDge",274,273,272,1,0.9927,0.9963
+2019-11-22,UnitMatch,257,238,234,4,0.9105,0.9832
+2019-11-22,UnitMatch + SLT,257,251,251,0,0.9767,1.0
+2019-11-22,pyDANT,257,234,234,0,0.9105,1.0
+2019-11-22,pyDANT + SLT,257,244,244,0,0.9494,1.0
+2019-11-22,Ours,257,256,255,1,0.9922,0.9961
+2019-11-22,"Ours, no range rule",257,256,255,1,0.9922,0.9961
+2019-11-22,"Ours, no range rule + SLT network",257,255,254,1,0.9883,0.9961
+2019-11-22,DeepUnitMatch,257,250,248,2,0.965,0.992
+2019-11-22,DeepUnitMatch + SLT,257,255,254,1,0.9883,0.9961
+2019-11-22,"DeepUnitMatch, held-out model",257,246,245,1,0.9533,0.9959
+2019-11-22,"DeepUnitMatch, held-out model + SLT",257,253,253,0,0.9844,1.0
+2019-11-22,"Ours, no range rule, DREDge",257,255,254,1,0.9883,0.9961
+2019-11-22,"Ours, no range rule + SLT network, DREDge",257,256,255,1,0.9922,0.9961
+2019-11-22,"Ours, fragment-aware rules, DREDge",257,256,255,1,0.9922,0.9961
+2019-11-22,"Ours, fragment-aware rules + SLT network, DREDge",257,256,255,1,0.9922,0.9961
+2019-12-03,UnitMatch,260,245,243,2,0.9346,0.9918
+2019-12-03,UnitMatch + SLT,260,253,251,2,0.9654,0.9921
+2019-12-03,pyDANT,260,250,250,0,0.9615,1.0
+2019-12-03,pyDANT + SLT,260,253,253,0,0.9731,1.0
+2019-12-03,Ours,260,257,257,0,0.9885,1.0
+2019-12-03,"Ours, no range rule",260,257,257,0,0.9885,1.0
+2019-12-03,"Ours, no range rule + SLT network",260,257,257,0,0.9885,1.0
+2019-12-03,DeepUnitMatch,260,251,251,0,0.9654,1.0
+2019-12-03,DeepUnitMatch + SLT,260,256,255,1,0.9808,0.9961
+2019-12-03,"DeepUnitMatch, held-out model",260,250,250,0,0.9615,1.0
+2019-12-03,"DeepUnitMatch, held-out model + SLT",260,256,256,0,0.9846,1.0
+2019-12-03,"Ours, no range rule, DREDge",260,257,257,0,0.9885,1.0
+2019-12-03,"Ours, no range rule + SLT network, DREDge",260,257,257,0,0.9885,1.0
+2019-12-03,"Ours, fragment-aware rules, DREDge",260,257,257,0,0.9885,1.0
+2019-12-03,"Ours, fragment-aware rules + SLT network, DREDge",260,257,257,0,0.9885,1.0
+2019-12-13,UnitMatch,238,229,229,0,0.9622,1.0
+2019-12-13,UnitMatch + SLT,238,233,233,0,0.979,1.0
+2019-12-13,pyDANT,238,234,234,0,0.9832,1.0
+2019-12-13,pyDANT + SLT,238,238,238,0,1.0,1.0
+2019-12-13,Ours,238,236,236,0,0.9916,1.0
+2019-12-13,"Ours, no range rule",238,237,237,0,0.9958,1.0
+2019-12-13,"Ours, no range rule + SLT network",238,237,237,0,0.9958,1.0
+2019-12-13,DeepUnitMatch,238,230,230,0,0.9664,1.0
+2019-12-13,DeepUnitMatch + SLT,238,237,237,0,0.9958,1.0
+2019-12-13,"DeepUnitMatch, held-out model",238,234,233,1,0.979,0.9957
+2019-12-13,"DeepUnitMatch, held-out model + SLT",238,238,238,0,1.0,1.0
+2019-12-13,"Ours, no range rule, DREDge",238,236,236,0,0.9916,1.0
+2019-12-13,"Ours, no range rule + SLT network, DREDge",238,237,237,0,0.9958,1.0
+2019-12-13,"Ours, fragment-aware rules, DREDge",238,236,236,0,0.9916,1.0
+2019-12-13,"Ours, fragment-aware rules + SLT network, DREDge",238,237,237,0,0.9958,1.0
+2020-01-07,UnitMatch,302,288,284,4,0.9404,0.9861
+2020-01-07,UnitMatch + SLT,302,297,293,4,0.9702,0.9865
+2020-01-07,pyDANT,302,293,291,2,0.9636,0.9932
+2020-01-07,pyDANT + SLT,302,292,290,2,0.9603,0.9932
+2020-01-07,Ours,302,289,289,0,0.957,1.0
+2020-01-07,"Ours, no range rule",302,290,289,1,0.957,0.9966
+2020-01-07,"Ours, no range rule + SLT network",302,290,289,1,0.957,0.9966
+2020-01-07,DeepUnitMatch,302,292,287,5,0.9503,0.9829
+2020-01-07,DeepUnitMatch + SLT,302,300,294,6,0.9735,0.98
+2020-01-07,"DeepUnitMatch, held-out model",302,291,286,5,0.947,0.9828
+2020-01-07,"DeepUnitMatch, held-out model + SLT",302,300,295,5,0.9768,0.9833
+2020-01-07,"Ours, no range rule, DREDge",302,290,289,1,0.957,0.9966
+2020-01-07,"Ours, no range rule + SLT network, DREDge",302,290,289,1,0.957,0.9966
+2020-01-07,"Ours, fragment-aware rules, DREDge",302,296,292,4,0.9669,0.9865
+2020-01-07,"Ours, fragment-aware rules + SLT network, DREDge",302,296,294,2,0.9735,0.9932
+2020-01-16,UnitMatch,282,272,272,0,0.9645,1.0
+2020-01-16,UnitMatch + SLT,282,279,276,3,0.9787,0.9892
+2020-01-16,pyDANT,282,270,270,0,0.9574,1.0
+2020-01-16,pyDANT + SLT,282,275,275,0,0.9752,1.0
+2020-01-16,Ours,282,272,272,0,0.9645,1.0
+2020-01-16,"Ours, no range rule",282,272,272,0,0.9645,1.0
+2020-01-16,"Ours, no range rule + SLT network",282,271,271,0,0.961,1.0
+2020-01-16,DeepUnitMatch,282,279,277,2,0.9823,0.9928
+2020-01-16,DeepUnitMatch + SLT,282,280,277,3,0.9823,0.9893
+2020-01-16,"DeepUnitMatch, held-out model",282,277,275,2,0.9752,0.9928
+2020-01-16,"DeepUnitMatch, held-out model + SLT",282,280,277,3,0.9823,0.9893
+2020-01-16,"Ours, no range rule, DREDge",282,272,272,0,0.9645,1.0
+2020-01-16,"Ours, no range rule + SLT network, DREDge",282,271,271,0,0.961,1.0
+2020-01-16,"Ours, fragment-aware rules, DREDge",282,275,272,3,0.9645,0.9891
+2020-01-16,"Ours, fragment-aware rules + SLT network, DREDge",282,274,274,0,0.9716,1.0
+2020-02-04,UnitMatch,301,291,288,3,0.9568,0.9897
+2020-02-04,UnitMatch + SLT,301,298,296,2,0.9834,0.9933
+2020-02-04,pyDANT,301,291,291,0,0.9668,1.0
+2020-02-04,pyDANT + SLT,301,297,297,0,0.9867,1.0
+2020-02-04,Ours,301,298,298,0,0.99,1.0
+2020-02-04,"Ours, no range rule",301,298,298,0,0.99,1.0
+2020-02-04,"Ours, no range rule + SLT network",301,299,299,0,0.9934,1.0
+2020-02-04,DeepUnitMatch,301,291,289,2,0.9601,0.9931
+2020-02-04,DeepUnitMatch + SLT,301,300,298,2,0.99,0.9933
+2020-02-04,"DeepUnitMatch, held-out model",301,292,290,2,0.9635,0.9932
+2020-02-04,"DeepUnitMatch, held-out model + SLT",301,300,298,2,0.99,0.9933
+2020-02-04,"Ours, no range rule, DREDge",301,298,298,0,0.99,1.0
+2020-02-04,"Ours, no range rule + SLT network, DREDge",301,299,299,0,0.9934,1.0
+2020-02-04,"Ours, fragment-aware rules, DREDge",301,298,298,0,0.99,1.0
+2020-02-04,"Ours, fragment-aware rules + SLT network, DREDge",301,299,299,0,0.9934,1.0
+2020-02-19,UnitMatch,257,247,247,0,0.9611,1.0
+2020-02-19,UnitMatch + SLT,257,253,253,0,0.9844,1.0
+2020-02-19,pyDANT,257,252,252,0,0.9805,1.0
+2020-02-19,pyDANT + SLT,257,255,255,0,0.9922,1.0
+2020-02-19,Ours,257,251,251,0,0.9767,1.0
+2020-02-19,"Ours, no range rule",257,252,252,0,0.9805,1.0
+2020-02-19,"Ours, no range rule + SLT network",257,252,252,0,0.9805,1.0
+2020-02-19,DeepUnitMatch,257,254,254,0,0.9883,1.0
+2020-02-19,DeepUnitMatch + SLT,257,256,256,0,0.9961,1.0
+2020-02-19,"DeepUnitMatch, held-out model",257,253,253,0,0.9844,1.0
+2020-02-19,"DeepUnitMatch, held-out model + SLT",257,256,256,0,0.9961,1.0
+2020-02-19,"Ours, no range rule, DREDge",257,252,252,0,0.9805,1.0
+2020-02-19,"Ours, no range rule + SLT network, DREDge",257,252,252,0,0.9805,1.0
+2020-02-19,"Ours, fragment-aware rules, DREDge",257,253,253,0,0.9844,1.0
+2020-02-19,"Ours, fragment-aware rules + SLT network, DREDge",257,253,253,0,0.9844,1.0
+2020-03-06,UnitMatch,283,269,267,2,0.9435,0.9926
+2020-03-06,UnitMatch + SLT,283,277,275,2,0.9717,0.9928
+2020-03-06,pyDANT,283,272,272,0,0.9611,1.0
+2020-03-06,pyDANT + SLT,283,276,276,0,0.9753,1.0
+2020-03-06,Ours,283,277,277,0,0.9788,1.0
+2020-03-06,"Ours, no range rule",283,279,279,0,0.9859,1.0
+2020-03-06,"Ours, no range rule + SLT network",283,279,279,0,0.9859,1.0
+2020-03-06,DeepUnitMatch,283,274,272,2,0.9611,0.9927
+2020-03-06,DeepUnitMatch + SLT,283,282,280,2,0.9894,0.9929
+2020-03-06,"DeepUnitMatch, held-out model",283,276,274,2,0.9682,0.9928
+2020-03-06,"DeepUnitMatch, held-out model + SLT",283,282,280,2,0.9894,0.9929
+2020-03-06,"Ours, no range rule, DREDge",283,279,279,0,0.9859,1.0
+2020-03-06,"Ours, no range rule + SLT network, DREDge",283,279,279,0,0.9859,1.0
+2020-03-06,"Ours, fragment-aware rules, DREDge",283,279,279,0,0.9859,1.0
+2020-03-06,"Ours, fragment-aware rules + SLT network, DREDge",283,279,279,0,0.9859,1.0
+2020-03-19,UnitMatch,271,227,211,16,0.7786,0.9295
+2020-03-19,UnitMatch + SLT,271,248,232,16,0.8561,0.9355
+2020-03-19,pyDANT,271,197,192,5,0.7085,0.9746
+2020-03-19,pyDANT + SLT,271,212,208,4,0.7675,0.9811
+2020-03-19,Ours,271,151,149,2,0.5498,0.9868
+2020-03-19,"Ours, no range rule",271,216,214,2,0.7897,0.9907
+2020-03-19,"Ours, no range rule + SLT network",271,187,185,2,0.6827,0.9893
+2020-03-19,DeepUnitMatch,271,248,235,13,0.8672,0.9476
+2020-03-19,DeepUnitMatch + SLT,271,260,245,15,0.9041,0.9423
+2020-03-19,"DeepUnitMatch, held-out model",271,244,230,14,0.8487,0.9426
+2020-03-19,"DeepUnitMatch, held-out model + SLT",271,257,244,13,0.9004,0.9494
+2020-03-19,"Ours, no range rule, DREDge",271,209,207,2,0.7638,0.9904
+2020-03-19,"Ours, no range rule + SLT network, DREDge",271,193,191,2,0.7048,0.9896
+2020-03-19,"Ours, fragment-aware rules, DREDge",271,251,249,2,0.9188,0.992
+2020-03-19,"Ours, fragment-aware rules + SLT network, DREDge",271,249,246,3,0.9077,0.988
+2020-03-31,UnitMatch,335,317,313,4,0.9343,0.9874
+2020-03-31,UnitMatch + SLT,335,328,323,5,0.9642,0.9848
+2020-03-31,pyDANT,335,312,312,0,0.9313,1.0
+2020-03-31,pyDANT + SLT,335,318,318,0,0.9493,1.0
+2020-03-31,Ours,335,311,310,1,0.9254,0.9968
+2020-03-31,"Ours, no range rule",335,316,315,1,0.9403,0.9968
+2020-03-31,"Ours, no range rule + SLT network",335,317,316,1,0.9433,0.9968
+2020-03-31,DeepUnitMatch,335,325,321,4,0.9582,0.9877
+2020-03-31,DeepUnitMatch + SLT,335,330,325,5,0.9701,0.9848
+2020-03-31,"DeepUnitMatch, held-out model",335,325,321,4,0.9582,0.9877
+2020-03-31,"DeepUnitMatch, held-out model + SLT",335,328,323,5,0.9642,0.9848
+2020-03-31,"Ours, no range rule, DREDge",335,316,315,1,0.9403,0.9968
+2020-03-31,"Ours, no range rule + SLT network, DREDge",335,317,316,1,0.9433,0.9968
+2020-03-31,"Ours, fragment-aware rules, DREDge",335,327,325,2,0.9701,0.9939
+2020-03-31,"Ours, fragment-aware rules + SLT network, DREDge",335,330,328,2,0.9791,0.9939
+2020-06-03,UnitMatch,206,194,193,1,0.9369,0.9948
+2020-06-03,UnitMatch + SLT,206,201,200,1,0.9709,0.995
+2020-06-03,pyDANT,206,197,197,0,0.9563,1.0
+2020-06-03,pyDANT + SLT,206,200,200,0,0.9709,1.0
+2020-06-03,Ours,206,198,198,0,0.9612,1.0
+2020-06-03,"Ours, no range rule",206,199,199,0,0.966,1.0
+2020-06-03,"Ours, no range rule + SLT network",206,200,200,0,0.9709,1.0
+2020-06-03,DeepUnitMatch,206,199,198,1,0.9612,0.995
+2020-06-03,DeepUnitMatch + SLT,206,205,204,1,0.9903,0.9951
+2020-06-03,"DeepUnitMatch, held-out model",206,202,200,2,0.9709,0.9901
+2020-06-03,"DeepUnitMatch, held-out model + SLT",206,205,204,1,0.9903,0.9951
+2020-06-03,"Ours, no range rule, DREDge",206,199,199,0,0.966,1.0
+2020-06-03,"Ours, no range rule + SLT network, DREDge",206,200,200,0,0.9709,1.0
+2020-06-03,"Ours, fragment-aware rules, DREDge",206,200,200,0,0.9709,1.0
+2020-06-03,"Ours, fragment-aware rules + SLT network, DREDge",206,202,202,0,0.9806,1.0

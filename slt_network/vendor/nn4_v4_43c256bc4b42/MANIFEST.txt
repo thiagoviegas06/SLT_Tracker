@@ -1,0 +1,14 @@
+Pinned copy of am15577 NN4 source, taken 2026-09-27T22:21:52-04:00 by tjv235 for NEXT_MODEL_ACTION.md.
+Source: /scratch/tjv235/lab_research/fall_2026/ICLR_push/SLT_ICLR_am15577/NN/v4 and /scratch/tjv235/lab_research/fall_2026/ICLR_push/SLT_ICLR_am15577/NN/v3/exp/sltnn (the v4/sltnn symlink target). Unmodified.
+Do not edit; re-vendor into a new directory if the source must change.
+
+sha256  file  (source mtime)
+43c256bc4b42399baba92bf99ab98dab2a9691af50a2cdbbdf942e29ffb96758  v4_model.py  (2026-09-22 11:25)
+99291dc1a7c056d1bf614e18b89879652335da8c5c2d25ea0dc475103fc9a560  codebook.py  (2026-09-18 14:06)
+1315cc41ed7408dcbce4c15d59411d08f96f91ec6deb1a1a233e9338facefd4c  diagnostics.py  (2026-09-18 14:07)
+9892b432a1c340beab035eb58c9c89090d1059c3e887bbf5b329fba7ba3dcaf5  slt_temporal.py  (2026-09-18 14:04)
+ef53f147d6a1c052ac4d714b9c28c1dbaff960df8b16781e24b9c823f3082cd6  v4_init.py  (2026-09-18 15:18)
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  sltnn/__init__.py  (2026-09-08 22:30)
+c43f2405fd73c1c0e70c93ee1893c1af5c7a04b5d03ab6e321a9545771578a9f  sltnn/amplitude.py  (2026-09-08 22:30)
+0a07063e2df303adaede8283521450a470eff69dc2769244cfdf403d856d3b4a  sltnn/decoder.py  (2026-09-22 11:25)
+d4038270e45307df1dbb652fcfbd53c00dc078c4aa5641ce9f9b0d14b2bcd19a  sltnn/data.py  (2026-09-08 22:45)

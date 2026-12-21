@@ -1,0 +1,226 @@
+day,method,units,matches,correct,wrong,recall,accuracy
+2020-02-14,UnitMatch,207,197,197,0,0.9517,1.0
+2020-02-14,UnitMatch + SLT,207,201,200,1,0.9662,0.995
+2020-02-14,pyDANT,207,205,205,0,0.9903,1.0
+2020-02-14,pyDANT + SLT,207,204,204,0,0.9855,1.0
+2020-02-14,Ours (SLT codebook),207,207,207,0,1.0,1.0
+2020-02-14,"Ours, no range rule",207,207,207,0,1.0,1.0
+2020-02-14,"Ours, no range rule + SLT network",207,207,207,0,1.0,1.0
+2020-02-14,"Ours, no range rule, DREDge",207,207,207,0,1.0,1.0
+2020-02-14,"Ours, no range rule + SLT network, DREDge",207,207,207,0,1.0,1.0
+2020-02-14,"Ours, fragment-aware rules, DREDge",207,207,207,0,1.0,1.0
+2020-02-14,"Ours, fragment-aware rules + SLT network, DREDge",207,207,207,0,1.0,1.0
+2020-02-14,"DeepUnitMatch, held-out model",207,206,206,0,0.9952,1.0
+2020-02-14,"DeepUnitMatch, held-out model + SLT",207,205,205,0,0.9903,1.0
+2020-02-14,"DeepUnitMatch, shipped model (saw AL036)",207,205,205,0,0.9903,1.0
+2020-02-14,"DeepUnitMatch, shipped model (saw AL036) + SLT",207,205,205,0,0.9903,1.0
+2020-02-20,UnitMatch,131,125,123,2,0.9389,0.984
+2020-02-20,UnitMatch + SLT,131,128,126,2,0.9618,0.9844
+2020-02-20,pyDANT,131,123,123,0,0.9389,1.0
+2020-02-20,pyDANT + SLT,131,126,126,0,0.9618,1.0
+2020-02-20,Ours (SLT codebook),131,131,129,2,0.9847,0.9847
+2020-02-20,"Ours, no range rule",131,131,129,2,0.9847,0.9847
+2020-02-20,"Ours, no range rule + SLT network",131,131,129,2,0.9847,0.9847
+2020-02-20,"Ours, no range rule, DREDge",131,130,129,1,0.9847,0.9923
+2020-02-20,"Ours, no range rule + SLT network, DREDge",131,130,129,1,0.9847,0.9923
+2020-02-20,"Ours, fragment-aware rules, DREDge",131,130,129,1,0.9847,0.9923
+2020-02-20,"Ours, fragment-aware rules + SLT network, DREDge",131,130,129,1,0.9847,0.9923
+2020-02-20,"DeepUnitMatch, held-out model",131,131,129,2,0.9847,0.9847
+2020-02-20,"DeepUnitMatch, held-out model + SLT",131,131,129,2,0.9847,0.9847
+2020-02-20,"DeepUnitMatch, shipped model (saw AL036)",131,131,129,2,0.9847,0.9847
+2020-02-20,"DeepUnitMatch, shipped model (saw AL036) + SLT",131,131,129,2,0.9847,0.9847
+2020-02-24,UnitMatch,196,190,189,1,0.9643,0.9947
+2020-02-24,UnitMatch + SLT,196,194,194,0,0.9898,1.0
+2020-02-24,pyDANT,196,189,189,0,0.9643,1.0
+2020-02-24,pyDANT + SLT,196,193,193,0,0.9847,1.0
+2020-02-24,Ours (SLT codebook),196,196,196,0,1.0,1.0
+2020-02-24,"Ours, no range rule",196,196,196,0,1.0,1.0
+2020-02-24,"Ours, no range rule + SLT network",196,196,196,0,1.0,1.0
+2020-02-24,"Ours, no range rule, DREDge",196,196,196,0,1.0,1.0
+2020-02-24,"Ours, no range rule + SLT network, DREDge",196,196,196,0,1.0,1.0
+2020-02-24,"Ours, fragment-aware rules, DREDge",196,196,196,0,1.0,1.0
+2020-02-24,"Ours, fragment-aware rules + SLT network, DREDge",196,196,196,0,1.0,1.0
+2020-02-24,"DeepUnitMatch, held-out model",196,192,192,0,0.9796,1.0
+2020-02-24,"DeepUnitMatch, held-out model + SLT",196,196,196,0,1.0,1.0
+2020-02-24,"DeepUnitMatch, shipped model (saw AL036)",196,192,192,0,0.9796,1.0
+2020-02-24,"DeepUnitMatch, shipped model (saw AL036) + SLT",196,195,195,0,0.9949,1.0
+2020-02-25,UnitMatch,170,149,149,0,0.8765,1.0
+2020-02-25,UnitMatch + SLT,170,161,161,0,0.9471,1.0
+2020-02-25,pyDANT,170,148,148,0,0.8706,1.0
+2020-02-25,pyDANT + SLT,170,159,159,0,0.9353,1.0
+2020-02-25,Ours (SLT codebook),170,169,169,0,0.9941,1.0
+2020-02-25,"Ours, no range rule",170,169,169,0,0.9941,1.0
+2020-02-25,"Ours, no range rule + SLT network",170,169,169,0,0.9941,1.0
+2020-02-25,"Ours, no range rule, DREDge",170,169,169,0,0.9941,1.0
+2020-02-25,"Ours, no range rule + SLT network, DREDge",170,169,169,0,0.9941,1.0
+2020-02-25,"Ours, fragment-aware rules, DREDge",170,169,169,0,0.9941,1.0
+2020-02-25,"Ours, fragment-aware rules + SLT network, DREDge",170,169,169,0,0.9941,1.0
+2020-02-25,"DeepUnitMatch, held-out model",170,167,167,0,0.9824,1.0
+2020-02-25,"DeepUnitMatch, held-out model + SLT",170,169,169,0,0.9941,1.0
+2020-02-25,"DeepUnitMatch, shipped model (saw AL036)",170,165,165,0,0.9706,1.0
+2020-02-25,"DeepUnitMatch, shipped model (saw AL036) + SLT",170,167,167,0,0.9824,1.0
+2020-02-27,UnitMatch,151,132,130,2,0.8609,0.9848
+2020-02-27,UnitMatch + SLT,151,145,144,1,0.9536,0.9931
+2020-02-27,pyDANT,151,136,136,0,0.9007,1.0
+2020-02-27,pyDANT + SLT,151,143,143,0,0.947,1.0
+2020-02-27,Ours (SLT codebook),151,149,149,0,0.9868,1.0
+2020-02-27,"Ours, no range rule",151,149,149,0,0.9868,1.0
+2020-02-27,"Ours, no range rule + SLT network",151,149,149,0,0.9868,1.0
+2020-02-27,"Ours, no range rule, DREDge",151,149,149,0,0.9868,1.0
+2020-02-27,"Ours, no range rule + SLT network, DREDge",151,149,149,0,0.9868,1.0
+2020-02-27,"Ours, fragment-aware rules, DREDge",151,149,149,0,0.9868,1.0
+2020-02-27,"Ours, fragment-aware rules + SLT network, DREDge",151,149,149,0,0.9868,1.0
+2020-02-27,"DeepUnitMatch, held-out model",151,149,148,1,0.9801,0.9933
+2020-02-27,"DeepUnitMatch, held-out model + SLT",151,151,150,1,0.9934,0.9934
+2020-02-27,"DeepUnitMatch, shipped model (saw AL036)",151,149,149,0,0.9868,1.0
+2020-02-27,"DeepUnitMatch, shipped model (saw AL036) + SLT",151,150,150,0,0.9934,1.0
+2020-03-05,UnitMatch,85,79,78,1,0.9176,0.9873
+2020-03-05,UnitMatch + SLT,85,84,84,0,0.9882,1.0
+2020-03-05,pyDANT,85,78,78,0,0.9176,1.0
+2020-03-05,pyDANT + SLT,85,81,81,0,0.9529,1.0
+2020-03-05,Ours (SLT codebook),85,82,82,0,0.9647,1.0
+2020-03-05,"Ours, no range rule",85,82,82,0,0.9647,1.0
+2020-03-05,"Ours, no range rule + SLT network",85,82,82,0,0.9647,1.0
+2020-03-05,"Ours, no range rule, DREDge",85,83,83,0,0.9765,1.0
+2020-03-05,"Ours, no range rule + SLT network, DREDge",85,83,83,0,0.9765,1.0
+2020-03-05,"Ours, fragment-aware rules, DREDge",85,85,85,0,1.0,1.0
+2020-03-05,"Ours, fragment-aware rules + SLT network, DREDge",85,85,85,0,1.0,1.0
+2020-03-05,"DeepUnitMatch, held-out model",85,85,84,1,0.9882,0.9882
+2020-03-05,"DeepUnitMatch, held-out model + SLT",85,84,84,0,0.9882,1.0
+2020-03-05,"DeepUnitMatch, shipped model (saw AL036)",85,83,83,0,0.9765,1.0
+2020-03-05,"DeepUnitMatch, shipped model (saw AL036) + SLT",85,84,84,0,0.9882,1.0
+2020-03-11,UnitMatch,163,156,156,0,0.9571,1.0
+2020-03-11,UnitMatch + SLT,163,160,159,1,0.9755,0.9938
+2020-03-11,pyDANT,163,159,159,0,0.9755,1.0
+2020-03-11,pyDANT + SLT,163,161,161,0,0.9877,1.0
+2020-03-11,Ours (SLT codebook),163,163,163,0,1.0,1.0
+2020-03-11,"Ours, no range rule",163,163,163,0,1.0,1.0
+2020-03-11,"Ours, no range rule + SLT network",163,163,163,0,1.0,1.0
+2020-03-11,"Ours, no range rule, DREDge",163,163,163,0,1.0,1.0
+2020-03-11,"Ours, no range rule + SLT network, DREDge",163,163,163,0,1.0,1.0
+2020-03-11,"Ours, fragment-aware rules, DREDge",163,163,163,0,1.0,1.0
+2020-03-11,"Ours, fragment-aware rules + SLT network, DREDge",163,163,163,0,1.0,1.0
+2020-03-11,"DeepUnitMatch, held-out model",163,163,163,0,1.0,1.0
+2020-03-11,"DeepUnitMatch, held-out model + SLT",163,163,163,0,1.0,1.0
+2020-03-11,"DeepUnitMatch, shipped model (saw AL036)",163,163,163,0,1.0,1.0
+2020-03-11,"DeepUnitMatch, shipped model (saw AL036) + SLT",163,163,163,0,1.0,1.0
+2020-03-19,UnitMatch,140,136,136,0,0.9714,1.0
+2020-03-19,UnitMatch + SLT,140,139,139,0,0.9929,1.0
+2020-03-19,pyDANT,140,139,139,0,0.9929,1.0
+2020-03-19,pyDANT + SLT,140,139,139,0,0.9929,1.0
+2020-03-19,Ours (SLT codebook),140,139,139,0,0.9929,1.0
+2020-03-19,"Ours, no range rule",140,139,139,0,0.9929,1.0
+2020-03-19,"Ours, no range rule + SLT network",140,139,139,0,0.9929,1.0
+2020-03-19,"Ours, no range rule, DREDge",140,139,139,0,0.9929,1.0
+2020-03-19,"Ours, no range rule + SLT network, DREDge",140,139,139,0,0.9929,1.0
+2020-03-19,"Ours, fragment-aware rules, DREDge",140,139,139,0,0.9929,1.0
+2020-03-19,"Ours, fragment-aware rules + SLT network, DREDge",140,139,139,0,0.9929,1.0
+2020-03-19,"DeepUnitMatch, held-out model",140,138,138,0,0.9857,1.0
+2020-03-19,"DeepUnitMatch, held-out model + SLT",140,140,140,0,1.0,1.0
+2020-03-19,"DeepUnitMatch, shipped model (saw AL036)",140,139,139,0,0.9929,1.0
+2020-03-19,"DeepUnitMatch, shipped model (saw AL036) + SLT",140,140,140,0,1.0,1.0
+2020-03-31,UnitMatch,128,122,122,0,0.9531,1.0
+2020-03-31,UnitMatch + SLT,128,126,126,0,0.9844,1.0
+2020-03-31,pyDANT,128,127,127,0,0.9922,1.0
+2020-03-31,pyDANT + SLT,128,127,127,0,0.9922,1.0
+2020-03-31,Ours (SLT codebook),128,128,128,0,1.0,1.0
+2020-03-31,"Ours, no range rule",128,128,128,0,1.0,1.0
+2020-03-31,"Ours, no range rule + SLT network",128,128,128,0,1.0,1.0
+2020-03-31,"Ours, no range rule, DREDge",128,128,128,0,1.0,1.0
+2020-03-31,"Ours, no range rule + SLT network, DREDge",128,128,128,0,1.0,1.0
+2020-03-31,"Ours, fragment-aware rules, DREDge",128,128,128,0,1.0,1.0
+2020-03-31,"Ours, fragment-aware rules + SLT network, DREDge",128,128,128,0,1.0,1.0
+2020-03-31,"DeepUnitMatch, held-out model",128,125,125,0,0.9766,1.0
+2020-03-31,"DeepUnitMatch, held-out model + SLT",128,128,128,0,1.0,1.0
+2020-03-31,"DeepUnitMatch, shipped model (saw AL036)",128,123,123,0,0.9609,1.0
+2020-03-31,"DeepUnitMatch, shipped model (saw AL036) + SLT",128,126,126,0,0.9844,1.0
+2020-04-15,UnitMatch,115,106,106,0,0.9217,1.0
+2020-04-15,UnitMatch + SLT,115,114,114,0,0.9913,1.0
+2020-04-15,pyDANT,115,115,115,0,1.0,1.0
+2020-04-15,pyDANT + SLT,115,115,115,0,1.0,1.0
+2020-04-15,Ours (SLT codebook),115,113,113,0,0.9826,1.0
+2020-04-15,"Ours, no range rule",115,113,113,0,0.9826,1.0
+2020-04-15,"Ours, no range rule + SLT network",115,113,113,0,0.9826,1.0
+2020-04-15,"Ours, no range rule, DREDge",115,113,113,0,0.9826,1.0
+2020-04-15,"Ours, no range rule + SLT network, DREDge",115,113,113,0,0.9826,1.0
+2020-04-15,"Ours, fragment-aware rules, DREDge",115,113,113,0,0.9826,1.0
+2020-04-15,"Ours, fragment-aware rules + SLT network, DREDge",115,113,113,0,0.9826,1.0
+2020-04-15,"DeepUnitMatch, held-out model",115,113,112,1,0.9739,0.9912
+2020-04-15,"DeepUnitMatch, held-out model + SLT",115,114,113,1,0.9826,0.9912
+2020-04-15,"DeepUnitMatch, shipped model (saw AL036)",115,112,111,1,0.9652,0.9911
+2020-04-15,"DeepUnitMatch, shipped model (saw AL036) + SLT",115,114,113,1,0.9826,0.9912
+2020-05-15,UnitMatch,90,86,86,0,0.9556,1.0
+2020-05-15,UnitMatch + SLT,90,88,88,0,0.9778,1.0
+2020-05-15,pyDANT,90,88,88,0,0.9778,1.0
+2020-05-15,pyDANT + SLT,90,90,90,0,1.0,1.0
+2020-05-15,Ours (SLT codebook),90,90,90,0,1.0,1.0
+2020-05-15,"Ours, no range rule",90,90,90,0,1.0,1.0
+2020-05-15,"Ours, no range rule + SLT network",90,90,90,0,1.0,1.0
+2020-05-15,"Ours, no range rule, DREDge",90,90,90,0,1.0,1.0
+2020-05-15,"Ours, no range rule + SLT network, DREDge",90,90,90,0,1.0,1.0
+2020-05-15,"Ours, fragment-aware rules, DREDge",90,90,90,0,1.0,1.0
+2020-05-15,"Ours, fragment-aware rules + SLT network, DREDge",90,90,90,0,1.0,1.0
+2020-05-15,"DeepUnitMatch, held-out model",90,90,89,1,0.9889,0.9889
+2020-05-15,"DeepUnitMatch, held-out model + SLT",90,90,90,0,1.0,1.0
+2020-05-15,"DeepUnitMatch, shipped model (saw AL036)",90,89,89,0,0.9889,1.0
+2020-05-15,"DeepUnitMatch, shipped model (saw AL036) + SLT",90,90,90,0,1.0,1.0
+2020-06-03,UnitMatch,67,64,64,0,0.9552,1.0
+2020-06-03,UnitMatch + SLT,67,66,66,0,0.9851,1.0
+2020-06-03,pyDANT,67,67,67,0,1.0,1.0
+2020-06-03,pyDANT + SLT,67,67,67,0,1.0,1.0
+2020-06-03,Ours (SLT codebook),67,67,67,0,1.0,1.0
+2020-06-03,"Ours, no range rule",67,67,67,0,1.0,1.0
+2020-06-03,"Ours, no range rule + SLT network",67,67,67,0,1.0,1.0
+2020-06-03,"Ours, no range rule, DREDge",67,67,67,0,1.0,1.0
+2020-06-03,"Ours, no range rule + SLT network, DREDge",67,67,67,0,1.0,1.0
+2020-06-03,"Ours, fragment-aware rules, DREDge",67,67,67,0,1.0,1.0
+2020-06-03,"Ours, fragment-aware rules + SLT network, DREDge",67,67,67,0,1.0,1.0
+2020-06-03,"DeepUnitMatch, held-out model",67,67,67,0,1.0,1.0
+2020-06-03,"DeepUnitMatch, held-out model + SLT",67,67,67,0,1.0,1.0
+2020-06-03,"DeepUnitMatch, shipped model (saw AL036)",67,66,66,0,0.9851,1.0
+2020-06-03,"DeepUnitMatch, shipped model (saw AL036) + SLT",67,67,67,0,1.0,1.0
+2020-07-01,UnitMatch,94,88,88,0,0.9362,1.0
+2020-07-01,UnitMatch + SLT,94,92,92,0,0.9787,1.0
+2020-07-01,pyDANT,94,92,92,0,0.9787,1.0
+2020-07-01,pyDANT + SLT,94,93,93,0,0.9894,1.0
+2020-07-01,Ours (SLT codebook),94,93,92,1,0.9787,0.9892
+2020-07-01,"Ours, no range rule",94,93,92,1,0.9787,0.9892
+2020-07-01,"Ours, no range rule + SLT network",94,94,94,0,1.0,1.0
+2020-07-01,"Ours, no range rule, DREDge",94,93,92,1,0.9787,0.9892
+2020-07-01,"Ours, no range rule + SLT network, DREDge",94,94,94,0,1.0,1.0
+2020-07-01,"Ours, fragment-aware rules, DREDge",94,93,92,1,0.9787,0.9892
+2020-07-01,"Ours, fragment-aware rules + SLT network, DREDge",94,94,94,0,1.0,1.0
+2020-07-01,"DeepUnitMatch, held-out model",94,93,93,0,0.9894,1.0
+2020-07-01,"DeepUnitMatch, held-out model + SLT",94,94,94,0,1.0,1.0
+2020-07-01,"DeepUnitMatch, shipped model (saw AL036)",94,94,94,0,1.0,1.0
+2020-07-01,"DeepUnitMatch, shipped model (saw AL036) + SLT",94,94,94,0,1.0,1.0
+2020-08-04,UnitMatch,109,106,106,0,0.9725,1.0
+2020-08-04,UnitMatch + SLT,109,108,108,0,0.9908,1.0
+2020-08-04,pyDANT,109,107,107,0,0.9817,1.0
+2020-08-04,pyDANT + SLT,109,106,106,0,0.9725,1.0
+2020-08-04,Ours (SLT codebook),109,109,109,0,1.0,1.0
+2020-08-04,"Ours, no range rule",109,109,109,0,1.0,1.0
+2020-08-04,"Ours, no range rule + SLT network",109,109,109,0,1.0,1.0
+2020-08-04,"Ours, no range rule, DREDge",109,109,109,0,1.0,1.0
+2020-08-04,"Ours, no range rule + SLT network, DREDge",109,109,109,0,1.0,1.0
+2020-08-04,"Ours, fragment-aware rules, DREDge",109,109,109,0,1.0,1.0
+2020-08-04,"Ours, fragment-aware rules + SLT network, DREDge",109,109,109,0,1.0,1.0
+2020-08-04,"DeepUnitMatch, held-out model",109,107,107,0,0.9817,1.0
+2020-08-04,"DeepUnitMatch, held-out model + SLT",109,109,109,0,1.0,1.0
+2020-08-04,"DeepUnitMatch, shipped model (saw AL036)",109,106,106,0,0.9725,1.0
+2020-08-04,"DeepUnitMatch, shipped model (saw AL036) + SLT",109,109,109,0,1.0,1.0
+2020-08-05,UnitMatch,105,103,103,0,0.981,1.0
+2020-08-05,UnitMatch + SLT,105,104,104,0,0.9905,1.0
+2020-08-05,pyDANT,105,105,105,0,1.0,1.0
+2020-08-05,pyDANT + SLT,105,104,104,0,0.9905,1.0
+2020-08-05,Ours (SLT codebook),105,103,103,0,0.981,1.0
+2020-08-05,"Ours, no range rule",105,103,103,0,0.981,1.0
+2020-08-05,"Ours, no range rule + SLT network",105,103,103,0,0.981,1.0
+2020-08-05,"Ours, no range rule, DREDge",105,103,103,0,0.981,1.0
+2020-08-05,"Ours, no range rule + SLT network, DREDge",105,103,103,0,0.981,1.0
+2020-08-05,"Ours, fragment-aware rules, DREDge",105,103,103,0,0.981,1.0
+2020-08-05,"Ours, fragment-aware rules + SLT network, DREDge",105,103,103,0,0.981,1.0
+2020-08-05,"DeepUnitMatch, held-out model",105,105,105,0,1.0,1.0
+2020-08-05,"DeepUnitMatch, held-out model + SLT",105,105,105,0,1.0,1.0
+2020-08-05,"DeepUnitMatch, shipped model (saw AL036)",105,104,104,0,0.9905,1.0
+2020-08-05,"DeepUnitMatch, shipped model (saw AL036) + SLT",105,105,105,0,1.0,1.0

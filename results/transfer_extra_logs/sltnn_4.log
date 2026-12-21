@@ -1,0 +1,12 @@
+compat: registered kernel 'monopole_id' as an alias of 'monopole' (exact for dictionaries with mu_z == 0; see ibl_codebook_compat.py)
+/scratch/tjv235/lab_research/fall_2026/ICLR_push/al032_NN/vendor/nn4_v4_43c256bc4b42/v4_model.py:183: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, num_layers=cfg.n_layers)
+[slt] mearec_drift50um_dur600s_drift h1 runs: 1,024/320,675 (2s)
+[slt] mearec_drift50um_dur600s_drift h1 runs: 103,424/320,675 (15s)
+[slt] mearec_drift50um_dur600s_drift h1 runs: 205,824/320,675 (29s)
+[slt] mearec_drift50um_dur600s_drift h1 runs: 308,224/320,675 (43s)
+[slt] mearec_drift50um_dur600s_drift h1: 320,675 spikes, VE 0.786, support 3.98/4 (45s) -> /scratch/tjv235/lab_research/fall_2026/ICLR_push/SLT_Tracker/ExtraDatasets_GT/runs/mearec_drift50um_dur600s_drift/h1/stage/slt_nnv4.npz
+[slt] mearec_drift50um_dur600s_drift h1 runs: 1,024/303,694 (2s)
+[slt] mearec_drift50um_dur600s_drift h1 runs: 103,424/303,694 (16s)
+[slt] mearec_drift50um_dur600s_drift h1 runs: 205,824/303,694 (30s)
+[slt] mearec_drift50um_dur600s_drift h1: 303,694 spikes, VE 0.772, support 3.98/4 (44s) -> /scratch/tjv235/lab_research/fall_2026/ICLR_push/SLT_Tracker/ExtraDatasets_GT/relabel/runs/mearec_drift50um_dur600s_drift/h1/stage/slt_nnv4.npz

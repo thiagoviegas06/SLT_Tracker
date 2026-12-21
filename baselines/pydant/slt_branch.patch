@@ -1,0 +1,100 @@
+diff --git a/pyDANT/IterativeClustering.py b/pyDANT/IterativeClustering.py
+index 3d57f3f..58e48ed 100644
+--- a/pyDANT/IterativeClustering.py
++++ b/pyDANT/IterativeClustering.py
+@@ -139,6 +139,43 @@ def computeWaveformSimilarityMatrix(user_settings, waveforms, channel_locations,
+ 
+     return waveform_similarity_matrix
+ 
++def _loadPrecomputedSimilarity(slt_path, output_folder, n_unit, max_similarity):
++    """Load a precomputed (Fisher-z) similarity matrix on the global unit axis and bring it to
++    this run's units and conventions. Shared by 'SLT' and every 'SLT_<tag>' feature."""
++    SLT_similarity_matrix = np.load(slt_path).astype(np.float64)
++    # runDANTMultiShank splits the units by shank and calls this per shank, so
++    # output_folder is a Shank<k>/ directory and n_unit is that shank's count --
++    # but the SLT matrix is built once on the GLOBAL frozen unit axis. Subset it
++    # with the shank's own original_unit_indices.npy, which Runner.py writes
++    # before motionEstimation/finalClustering. A single-shank run has no such
++    # file and the matrix already matches, so this is a no-op there.
++    if SLT_similarity_matrix.shape != (n_unit, n_unit):
++        idx_path = os.path.join(output_folder, 'original_unit_indices.npy')
++        if not os.path.isfile(idx_path):
++            raise ValueError(
++                f"SLT matrix is {SLT_similarity_matrix.shape}, expected "
++                f"({n_unit}, {n_unit}) -- the unit axis does not match this run, "
++                f"and no original_unit_indices.npy is present to subset it")
++        idx_units = np.load(idx_path).astype(np.int64)
++        n_global = SLT_similarity_matrix.shape[0]
++        if (SLT_similarity_matrix.shape != (n_global, n_global)
++                or idx_units.size != n_unit
++                or idx_units.max(initial=-1) >= n_global):
++            raise ValueError(
++                f"SLT matrix is {SLT_similarity_matrix.shape} and this shank has "
++                f"{n_unit} units indexed up to {idx_units.max(initial=-1)} -- "
++                f"cannot subset onto the global axis")
++        SLT_similarity_matrix = SLT_similarity_matrix[np.ix_(idx_units, idx_units)]
++        print(f"[SLT] subset global {n_global} -> {n_unit} units for this shank",
++              flush=True)
++    # Same conventions as every other feature here.
++    SLT_similarity_matrix[np.isnan(SLT_similarity_matrix)] = 0
++    SLT_similarity_matrix = 0.5 * (SLT_similarity_matrix + SLT_similarity_matrix.T)
++    np.fill_diagonal(SLT_similarity_matrix, np.inf)
++    SLT_similarity_matrix[SLT_similarity_matrix > max_similarity] = max_similarity
++    print(f"[SLT] loaded {slt_path}", flush=True)
++    return SLT_similarity_matrix
++
+ def computeAllSimilarityMatrix(user_settings, waveforms, feature_names):
+     """Compute the similarity matrix of the units based on the similarity metrics.
+ 
+@@ -198,6 +235,38 @@ def computeAllSimilarityMatrix(user_settings, waveforms, feature_names):
+         np.fill_diagonal(AutoCorr_similarity_matrix, np.inf)
+         AutoCorr_similarity_matrix[AutoCorr_similarity_matrix > max_similarity] = max_similarity
+ 
++    # ---- SLT: a PRECOMPUTED similarity matrix, not computed from waveforms ----------
++    # Added 2026-09-15 for the SLT-to-DANT experiment (dant_al032/slt_dant_implementation.md).
++    # Unlike the other features this one is not derived here: it comes from the multipole
++    # codebook fit, already Fisher-z transformed on this same scale, and is loaded from
++    # `clustering.slt_similarity_path`. Everything downstream selects features BY NAME via
++    # idx_names, so adding a fifth entry leaves runs that do not ask for 'SLT' unchanged.
++    SLT_similarity_matrix = np.zeros((n_unit, n_unit))
++    if 'SLT' in feature_names:
++        slt_path = user_settings.get('clustering', {}).get(
++            'slt_similarity_path',
++            os.path.join(output_folder, 'SLT_similarity_matrix.npy'))
++        if not os.path.isfile(slt_path):
++            raise FileNotFoundError(
++                f"feature 'SLT' requested but no matrix at {slt_path}; set "
++                f"clustering.slt_similarity_path")
++        SLT_similarity_matrix = _loadPrecomputedSimilarity(slt_path, output_folder, n_unit, max_similarity)
++
++    # ---- extra precomputed features 'SLT_<tag>' (added 2026-10-12) ------------------
++    # Each name in clustering.features that starts with 'SLT_' is loaded from
++    # clustering.slt_similarity_paths[<name>] with exactly the same conventions as 'SLT',
++    # so several descriptor matrices can enter as separate features and get their own LDA
++    # weights. Runs that do not list such names are unchanged.
++    extra_names = [n for n in feature_names if n.startswith('SLT_')]
++    extra_paths = user_settings.get('clustering', {}).get('slt_similarity_paths', {})
++    extra_matrices = []
++    for name in extra_names:
++        if name not in extra_paths or not os.path.isfile(extra_paths[name]):
++            raise FileNotFoundError(
++                f"feature '{name}' requested but clustering.slt_similarity_paths has no "
++                f"existing file for it ({extra_paths.get(name)})")
++        extra_matrices.append(_loadPrecomputedSimilarity(extra_paths[name], output_folder, n_unit, max_similarity))
++
+     PETH_similarity_matrix = np.zeros((n_unit, n_unit))
+     if 'PETH' in feature_names:
+         peth = np.load(os.path.join(output_folder, 'peth.npy'))
+@@ -236,9 +305,10 @@ def computeAllSimilarityMatrix(user_settings, waveforms, feature_names):
+     np.save(os.path.join(output_folder, 'ISI_similarity_matrix.npy'), ISI_similarity_matrix)
+     np.save(os.path.join(output_folder, 'AutoCorr_similarity_matrix.npy'), AutoCorr_similarity_matrix)
+     np.save(os.path.join(output_folder, 'PETH_similarity_matrix.npy'), PETH_similarity_matrix)
++    np.save(os.path.join(output_folder, 'SLT_similarity_matrix_used.npy'), SLT_similarity_matrix)
+ 
+-    feature_names_all = ['Waveform', 'ISI', 'AutoCorr', 'PETH']
+-    similarity_matrix_all = np.stack((waveform_similarity_matrix, ISI_similarity_matrix, AutoCorr_similarity_matrix, PETH_similarity_matrix), axis=2)
++    feature_names_all = ['Waveform', 'ISI', 'AutoCorr', 'PETH', 'SLT'] + extra_names
++    similarity_matrix_all = np.stack((waveform_similarity_matrix, ISI_similarity_matrix, AutoCorr_similarity_matrix, PETH_similarity_matrix, SLT_similarity_matrix, *extra_matrices), axis=2)
+ 
+     return (similarity_matrix_all, feature_names_all)
+ 

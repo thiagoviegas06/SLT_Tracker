@@ -1,0 +1,16 @@
+method,certain_pairs,found,wrong,no_partner_units,no_partner_matched,days,recall,precision,false_match_rate_no_partner
+UnitMatch,1367,1243,23,142,16,11,0.909,0.97,0.113
+UnitMatch + SLT,1367,1319,24,142,17,11,0.965,0.97,0.12
+pyDANT,1367,1076,0,142,9,11,0.787,0.992,0.063
+pyDANT + SLT,1367,1146,0,142,7,11,0.838,0.994,0.049
+ours,1367,1361,0,142,19,11,0.996,0.986,0.134
+"Ours, no range rule",1367,1364,1,142,31,11,0.998,0.977,0.218
+"Ours, no range rule + SLT network",1367,1364,1,142,32,11,0.998,0.976,0.225
+DeepUnitMatch,1367,1192,20,142,13,11,0.872,0.973,0.092
+DeepUnitMatch + SLT,1367,1353,16,142,21,11,0.99,0.973,0.148
+"DeepUnitMatch, held-out model",1367,1152,22,142,12,11,0.843,0.971,0.085
+"DeepUnitMatch, held-out model + SLT",1367,1351,20,142,21,11,0.988,0.971,0.148
+"Ours, no range rule, DREDge",1367,1364,1,142,31,11,0.998,0.977,0.218
+"Ours, no range rule + SLT network, DREDge",1367,1364,1,142,33,11,0.998,0.976,0.232
+"Ours, fragment-aware rules, DREDge",1367,1363,1,142,24,11,0.997,0.982,0.169
+"Ours, fragment-aware rules + SLT network, DREDge",1367,1363,1,142,26,11,0.997,0.981,0.183

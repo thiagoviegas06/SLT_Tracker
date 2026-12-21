@@ -1,0 +1,39 @@
+dataset,probe,part,ve
+AL036 (new animal),NP2.0,0,0.7842
+AL036 (new animal),NP2.0,1,0.7992
+AL036 (new animal),NP2.0,2,0.7789
+AL036 (new animal),NP2.0,3,0.7856
+AL036 (new animal),NP2.0,4,0.8064
+AL036 (new animal),NP2.0,5,0.8105
+AL036 (new animal),NP2.0,6,0.8155
+AL036 (new animal),NP2.0,7,0.8051
+MEArec (simulated),NP1.0,mearec_dur600s/h1,0.79
+MEArec (simulated),NP1.0,mearec_dur600s/h2,0.795
+Extra-motion (real),NP1.0,dataset2_p1/rest,0.628
+Extra-motion (real),NP1.0,dataset2_p1/move,0.636
+Extra-motion (real),NP2.0 1-shank,dataset2_p2/rest,0.727
+Extra-motion (real),NP2.0 1-shank,dataset2_p2/move,0.723
+Extra-motion (real),NP1.0,dataset3_p1/rest,0.705
+Extra-motion (real),NP1.0,dataset3_p1/move,0.696
+Extra-motion (real),NP2.0 1-shank,dataset3_p2/rest,0.716
+Extra-motion (real),NP2.0 1-shank,dataset3_p2/move,0.704
+MEArec (simulated),NP1.0,mearec_dur600s_collisions/h1,0.788
+MEArec (simulated),NP1.0,mearec_dur600s_collisions/h2,0.795
+MEArec (simulated),NP1.0,mearec_drift50um_dur600s_drift/h1,0.786
+MEArec (simulated),NP1.0,mearec_drift50um_dur600s_drift/h2,0.784
+MEArec (simulated),NP1.0,mearec_drift50um_dur600s_drift_collisions/h1,0.788
+MEArec (simulated),NP1.0,mearec_drift50um_dur600s_drift_collisions/h2,0.786
+Extra-motion (real),NP1.0,dataset1_p1/rest,0.625
+Extra-motion (real),NP1.0,dataset1_p1/move,0.653
+AL032 (training animal),NP2.0,0,0.7849
+AL032 (training animal),NP2.0,1,0.7951
+AL032 (training animal),NP2.0,10,0.805
+AL032 (training animal),NP2.0,11,0.8033
+AL032 (training animal),NP2.0,2,0.8009
+AL032 (training animal),NP2.0,3,0.7975
+AL032 (training animal),NP2.0,4,0.8012
+AL032 (training animal),NP2.0,5,0.8099
+AL032 (training animal),NP2.0,6,0.8057
+AL032 (training animal),NP2.0,7,0.8111
+AL032 (training animal),NP2.0,8,0.8095
+AL032 (training animal),NP2.0,9,0.8046
