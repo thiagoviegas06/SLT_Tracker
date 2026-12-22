@@ -1,0 +1,71 @@
+method,test,recall,accuracy
+Our tracker,AL032 re-sort,99.71,98.06
+Our tracker,AL031 re-sort,98.88,97.56
+Our tracker,AL036 re-sort,99.4,97.98
+Our tracker,MEArec re-sort,95.79,94.26
+Our tracker,Extra-motion re-sort,86.22,78.54
+Our tracker,AL032 relabelled,97.86,99.72
+Our tracker,AL031 relabelled,99.24,99.78
+Our tracker,AL036 relabelled,99.49,99.95
+Our tracker,MEArec relabelled,93.18,98.68
+Our tracker,Extra-motion relabelled,85.67,96.94
+DeepUnitMatch + FM,AL032 re-sort,98.83,97.05
+DeepUnitMatch + FM,AL031 re-sort,99.55,96.72
+DeepUnitMatch + FM,AL036 re-sort,99.16,96.26
+DeepUnitMatch + FM,MEArec re-sort,97.73,92.2
+DeepUnitMatch + FM,Extra-motion re-sort,81.33,77.54
+DeepUnitMatch + FM,AL032 relabelled,97.86,99.01
+DeepUnitMatch + FM,AL031 relabelled,98.7,99.78
+DeepUnitMatch + FM,AL036 relabelled,99.54,99.79
+DeepUnitMatch + FM,MEArec relabelled,98.46,99.11
+DeepUnitMatch + FM,Extra-motion relabelled,82.8,97.38
+DeepUnitMatch,AL032 re-sort,84.27,97.13
+DeepUnitMatch,AL031 re-sort,90.11,97.09
+DeepUnitMatch,AL036 re-sort,86.63,95.74
+DeepUnitMatch,MEArec re-sort,95.3,91.88
+DeepUnitMatch,Extra-motion re-sort,69.33,80.0
+DeepUnitMatch,AL032 relabelled,95.47,98.92
+DeepUnitMatch,AL031 relabelled,96.96,99.78
+DeepUnitMatch,AL036 relabelled,98.67,99.69
+DeepUnitMatch,MEArec relabelled,95.52,98.49
+DeepUnitMatch,Extra-motion relabelled,74.52,98.11
+UnitMatch + FM,AL032 re-sort,96.49,96.99
+UnitMatch + FM,AL031 re-sort,96.18,97.94
+UnitMatch + FM,AL036 re-sort,98.19,97.26
+UnitMatch + FM,MEArec re-sort,96.6,90.44
+UnitMatch + FM,Extra-motion re-sort,88.44,77.43
+UnitMatch + FM,AL032 relabelled,96.36,98.87
+UnitMatch + FM,AL031 relabelled,96.85,99.66
+UnitMatch + FM,AL036 relabelled,97.64,99.74
+UnitMatch + FM,MEArec relabelled,96.33,98.8
+UnitMatch + FM,Extra-motion relabelled,83.28,96.49
+UnitMatch,AL032 re-sort,90.93,96.96
+UnitMatch,AL031 re-sort,93.71,97.2
+UnitMatch,AL036 re-sort,94.1,97.14
+UnitMatch,MEArec re-sort,94.17,90.78
+UnitMatch,Extra-motion re-sort,80.0,75.63
+UnitMatch,AL032 relabelled,92.59,98.73
+UnitMatch,AL031 relabelled,94.03,99.54
+UnitMatch,AL036 relabelled,93.95,99.67
+UnitMatch,MEArec relabelled,94.2,98.24
+UnitMatch,Extra-motion relabelled,77.23,95.85
+pyDANT + FM,AL032 re-sort,83.83,99.39
+pyDANT + FM,AL031 re-sort,87.19,99.23
+pyDANT + FM,AL036 re-sort,82.17,99.56
+pyDANT + FM,MEArec re-sort,82.5,98.64
+pyDANT + FM,Extra-motion re-sort,56.0,90.65
+pyDANT + FM,AL032 relabelled,95.5,99.81
+pyDANT + FM,AL031 relabelled,97.72,99.89
+pyDANT + FM,AL036 relabelled,97.8,100.0
+pyDANT + FM,MEArec relabelled,98.9,100.0
+pyDANT + FM,Extra-motion relabelled,84.39,100.0
+pyDANT,AL032 re-sort,78.71,99.17
+pyDANT,AL031 re-sort,82.02,98.92
+pyDANT,AL036 re-sort,73.98,99.35
+pyDANT,MEArec re-sort,80.71,98.61
+pyDANT,Extra-motion re-sort,55.56,91.91
+pyDANT,AL032 relabelled,93.14,99.77
+pyDANT,AL031 relabelled,97.07,99.89
+pyDANT,AL036 relabelled,96.26,100.0
+pyDANT,MEArec relabelled,98.31,100.0
+pyDANT,Extra-motion relabelled,77.71,100.0

@@ -1,0 +1,11 @@
+{
+  "cfgtag": "nnv4_scale_s1to12_502030_search_s1",
+  "R": 4,
+  "M": 16,
+  "n_spikes_evaluated": 49371491,
+  "units_covered": 3367,
+  "cv_ceiling": 0.893970893970894,
+  "session_from_atom_acc": 0.10610064419565535,
+  "writer": "join_parts_streaming.py",
+  "out_npz": "runs/multipole_unit_atoms_all12/nnv4_scale_s1to12_502030_search_s1/pooled_spike_codebook_M16.npz"
+}

@@ -3,74 +3,53 @@
 Run these steps in your own cluster terminal, the one you have pushed from before. Claude Code's session does not
 have your GitHub credentials.
 
-Target repository: https://github.com/thiagoviegas06/SLT_Tracker
+Repository: https://github.com/thiagoviegas06/SLT_Tracker. The remote `origin` is already set to
+`git@github.com:thiagoviegas06/SLT_Tracker.git` (SSH), and the first commit (`f316ffb`) is already pushed.
 
-## 1. Go to the folder
+## Push the current changes
 
 ```bash
 cd /scratch/tjv235/lab_research/fall_2026/ICLR_push/p3
+
+git add -A
+git status --short | head -40      # check: project files only, no .aux/.log/.out
+
+git commit -m "Revise report; add comparison-matrix, architecture and codebook figures" \
+           -m "- Report: rewritten introduction, findings summary, reproduction answer, seeds limitation;
+  the network is called our foundation model (FM); contributions moved to the end; 8 pages.
+- New figures: fig6 comparison matrix (7 methods x 10 tests), fig7 method architecture,
+  fig8 codebook atoms and real per-unit fingerprints.
+- New data: results/slt_fingerprints_al032 (per-unit fingerprints of the deployed network).
+- New tables: comparison_matrix.csv, codebook_atoms.csv.
+- Overleaf package: report/overleaf_package.zip and report/make_overleaf.sh.
+- make_figures.py writes PDFs without timestamps; README credits updated." \
+           -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+
+git push
 ```
 
-`git init` has already been run here, on branch `main`. Nothing is committed yet.
+The last `-m` line acknowledges the coding assistant, as the course asks. You can leave it out.
 
-## 2. Set your name and email (only if git asks)
+## Later changes
 
-If your other repo set these for that repo only, `git commit` will stop with "Please tell me who you are". In that case
-run:
-
-```bash
-git config user.name "Thiago Viegas"
-git config user.email "<the email you use on GitHub>"
-```
-
-## 3. Stage and check
+For any further edit, the same three steps with a short message:
 
 ```bash
 git add -A
-git status --short | head -40
+git commit -m "<what changed>"
+git push
 ```
-
-The list should show only project files. LaTeX build files (`.aux`, `.log`, `.out`) are excluded by `.gitignore`.
-
-## 4. Commit
-
-```bash
-git commit -m "SLT tracking: DL Project 3 code, results, figures and report" \
-           -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-```
-
-The second `-m` line acknowledges the coding assistant, as the course asks. You can leave it out.
-
-## 5. Add the remote and push
-
-Over HTTPS:
-
-```bash
-git remote add origin https://github.com/thiagoviegas06/SLT_Tracker.git
-git push -u origin main
-```
-
-If your earlier pushes used SSH, use this remote instead:
-
-```bash
-git remote add origin git@github.com:thiagoviegas06/SLT_Tracker.git
-git push -u origin main
-```
-
-If you push over HTTPS and git asks for a password, paste a GitHub personal access token, not your account password.
-The folder is 14 MB and no single file is near GitHub's 100 MB limit.
 
 ## If something goes wrong
 
 | Message | Fix |
 |---|---|
-| `remote origin already exists` | `git remote set-url origin <url>` |
-| `rejected ... fetch first` (the GitHub repo was created with a README or licence) | `git pull --rebase origin main`, then `git push -u origin main` |
-| `Permission denied (publickey)` | Use the HTTPS remote, or add your SSH key to GitHub |
-| `Authentication failed` | Use a personal access token as the password |
+| `Please tell me who you are` | `git config user.name "Thiago Viegas"` and `git config user.email "<the email you use on GitHub>"`, then commit again |
+| `rejected ... fetch first` (someone else pushed) | `git pull --rebase origin main`, then `git push` |
+| `Permission denied (publickey)` | Check the key with `ssh -T git@github.com`; if needed, add `~/.ssh/id_ed25519.pub` to GitHub under Settings → SSH and GPG keys |
 
-## 6. After pushing
+## After pushing
 
-- Open https://github.com/thiagoviegas06/SLT_Tracker and check that the README renders.
+- Open https://github.com/thiagoviegas06/SLT_Tracker and check that the latest commit is shown and the README renders.
 - Check that the repository is public, or that your professor has access.
 - The report links to this repository on page 1 (`report/report.pdf`).

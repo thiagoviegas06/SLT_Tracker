@@ -360,3 +360,5 @@ Every file below was copied verbatim from the lab tree `/scratch/tjv235/lab_rese
 
 **Edits after copying (the only ones):** in every `*.sbatch` file, `--mail-user` and `--account` were replaced with
 placeholders (`<your_email>`, `<your_slurm_account>`). So for those files the hash above is the source's, not the copy's.
+| `results/slt_fingerprints_al032/pooled_spike_codebook_M16.npz` | `DANT/dant_al032/runs/multipole_unit_atoms_all12/nnv4_scale_s1to12_502030_search_s1/pooled_spike_codebook_M16.npz` | `c28e82289dcd` |
+| `results/slt_fingerprints_al032/summary.json` | `DANT/dant_al032/runs/multipole_unit_atoms_all12/nnv4_scale_s1to12_502030_search_s1/summary.json` | `3c163ed84e88` |

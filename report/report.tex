@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[letterpaper,margin=0.85in]{geometry}
+\usepackage[letterpaper,margin=0.75in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
 \usepackage{amsmath,amssymb}
@@ -17,7 +17,8 @@
 \captionsetup{font=small,labelfont=bf,skip=4pt}
 \setlist{nosep,leftmargin=1.4em}
 \setlength{\parskip}{2pt}
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
 
 % ---- set once the repository is public ----
 \newcommand{\repo}{\url{https://github.com/thiagoviegas06/SLT_Tracker}}
@@ -31,47 +32,42 @@
 \maketitle
 \vspace{-2.2em}
 
-\paragraph{Contributions.} SLT spike model (training data, codebook, network training, scaling study, transfer to new
-animals and probes): Thiago Viegas and Anushk Pandey. Unit tracking (ground-truth tests, SLT inside UnitMatch,
-pyDANT and DeepUnitMatch, our tracker SLT\_Tracker v1, evaluation): Thiago Viegas.
 
 \section{Introduction}
 
-A chronically implanted Neuropixels probe records the same patch of cortex for months, but every recording day is
-spike-sorted on its own. Unit 17 on day 1 and unit 42 on day 90 may be the same neuron, and nothing in the data says
-so. Linking units across days is needed for any question about learning, plasticity or representational drift. It is
-hard for three reasons. The tissue moves by tens of $\mu$m relative to the contacts, and not rigidly. A
-unit's amplitude can change 1.4--2.7$\times$ between days while its shape stays similar. And there is no ground truth
-on real data.
+Neurons communicate with \emph{spikes}: brief electrical pulses about a millisecond long. A Neuropixels probe is a
+thin silicon shank, implanted in the brain, that carries hundreds of recording contacts and samples the voltage on each
+of them 30{,}000 times a second. Every contact picks up spikes from many nearby neurons at once, and every spike shows
+up on several neighbouring contacts. Its shape across those contacts depends on which neuron fired and where that
+neuron sits relative to the probe. The recording is therefore a mixture: millions of spikes from hundreds of neurons,
+with no label saying which neuron produced which spike. \emph{Spike sorting} recovers those labels. It detects the spikes and clusters them by their shape across contacts into
+\emph{units}, each meant to be the spikes of one neuron.
 
-Existing trackers either combine hand-built waveform and position scores (UnitMatch~\cite{vanbeest2024}), learn a
-similarity network from labelled matches (DeepUnitMatch~\cite{deepunitmatch}), or cluster units after motion
-correction (pyDANT~\cite{pydant}). We ask a representation-learning question instead:
+In a chronic experiment the probe stays implanted in the animal's brain for days, weeks or even months, and the
+activity is recorded in separate sessions. Each session is spike-sorted separately, and unit numbers are arbitrary:
+unit 17 on day 1 and unit 42 on day 90 may be the same neuron, with nothing in the data to say so. This raises the
+problem we focus on: can we match units across sessions, so that we know we are following the same neuron over time?
+Answering it would help us understand how the brain changes with learning and plasticity, how aging affects neuronal
+activity, and possibly how disease patterns develop. The matching is hard for three reasons. The brain moves by tens
+of $\mu$m relative to the probe between sessions, so the same neuron appears on different contacts. A unit's amplitude
+can change 1.4--2.7$\times$ between days while its shape stays similar. And real recordings have no ground truth for
+which units are the same neuron.
 
-\begin{quote}\itshape
-Does a network pretrained only to \emph{reconstruct} spikes, with no identity labels, yield a per-unit representation
-that (i) improves existing trackers, (ii) transfers frozen to a new animal and to new probes, and (iii) supports a
-small matcher trained only on labels that come free within a single day?
-\end{quote}
-
-We call the network SLT (spike localization tensor). It explains every spike as a few sources, each a spatial
-site times a temporal atom. A unit is summarised by how often it uses each of 16 atoms. We pretrain it once on one
-animal (AL032, 24.6\,M spikes) and use it frozen everywhere else.
-
-\textbf{Findings.}
-\begin{enumerate}
-\item Adding the frozen SLT fingerprint raises recall in all 30 of 30 tracker$\times$test combinations (3 published
-trackers, 10 ground-truth tests). On the held-out animal AL036, UnitMatch goes from 94.1\% to 98.2\% and
-DeepUnitMatch from 86.6\% to 99.2\%.
-\item The frozen network explains spikes from AL036, an animal it never saw, as well as spikes from its training
-animal (median variance explained 0.802 vs 0.804). Transfer to other probe types is weaker (0.70 on real recordings from NP1.0 and single-shank NP2.0 probes).
-\item Our tracker, a non-negative logistic regression on top of the SLT fingerprint and six simple clues, trained only
-on within-recording labels, finds 99.4\% of the known AL036 pairs with zero wrong partners.
-\end{enumerate}
-
-Two results are negative. Ten times more pretraining data does not improve the network (variance explained
-$\approx$0.80 throughout). And our main test is too easy to measure what SLT adds to our own tracker, because the
-tracker reaches the ceiling without it.
+Current approaches mostly compare hand-picked features of each unit's spikes, such as waveform shape and position,
+to decide whether two units recorded on different days are the same neuron~\cite{vanbeest2024,pydant}; one learns a
+similarity network from labelled matches~\cite{deepunitmatch}. In this report we ask whether a deep network can learn a
+better representation of spikes, one that tracks more neurons over time and helps existing tracking approaches work
+better. We train a network, our foundation model (FM), to reconstruct spikes, with no labels for
+which neuron fired. It models each spike as the sum of a few sources, each a location on the probe times a shape taken
+from a pre-learnt codebook of 16 spike shapes. Summarising each sorted unit by a histogram of the codebook shapes its
+spikes use raises the recall of three existing trackers in all 30 of 30 tracker--test combinations, by up to 14.6
+percentage points, and a small tracker of our own
+built on it finds 99.4--99.7\% of the known pairs. We also test the frozen network on other probe types and on an
+animal it never saw, run scaling experiments on the size of the pretraining dataset, and introduce a way to generate
+pseudo-ground truth in real recordings. The frozen model explains spikes from the unseen animal as well as
+spikes from its training animal (variance explained 0.802 vs 0.804) but transfers less well to other probe types
+(0.70). Two results are negative: ten times more pretraining data does not improve the model, and our main test is too
+easy to show what the fingerprint adds to our own tracker, which reaches the ceiling without it.
 
 \section{Related work}
 
@@ -96,7 +92,19 @@ simplified simulations. This is why we evaluate on real-data ground truth first 
 
 \section{Method}
 
-\subsection{The SLT network (pretrained, then frozen)}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig7_architecture.pdf}
+\caption{Method overview. \textbf{(1)} The foundation model is pretrained once, on reconstruction alone. A transformer
+encoder picks each source's site; atom, lag and amplitude come from search and non-negative least squares on the
+residual. \textbf{(2)} The frozen network turns each unit into a 16-bin atom fingerprint that ignores position. The
+fingerprint is either added as an extra score to published trackers (A) or used as one of seven clues in our
+non-negative logistic tracker (B). The atom traces are the 16 learned atoms; the snippet, unit waveforms and
+histogram are illustrations.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{The foundation model (pretrained, then frozen)}
 Each spike $n$ is a snippet $x_n\in\mathbb{R}^{C\times T}$ with $C{=}10$ contacts and $T{=}90$ samples (3\,ms,
 300--6000\,Hz band-pass, common median reference). The network explains it as up to $R{=}4$ sources:
 \begin{equation}
@@ -105,7 +113,7 @@ Each spike $n$ is a snippet $x_n\in\mathbb{R}^{C\times T}$ with $C{=}10$ contact
 \end{equation}
 Here $g_k$ is the footprint of one of $K{=}512$ spatial sites, an exponential decay from the site's position;
 $\psi_q$ is one of $M{=}16$ unit-norm temporal atoms; and $\tau$ is a lag in $[-45,45]$ samples. A transformer
-encoder ($d_{\text{model}}{=}128$, 4 heads, 1 layer; architecture from a lab collaborator) predicts the site of each
+encoder ($d_{\text{model}}{=}128$, 4 heads, 1 layer; developed together with our lab colleague Akshat) predicts the site of each
 source. The atom and lag are then chosen by exhaustive search against the residual, and amplitudes are refitted by
 non-negative least squares after each new source. The 16 atoms are extracted once, by spherical $k$-means on 200{,}000
 spikes, and frozen. Training minimises reconstruction error only.
@@ -117,21 +125,36 @@ seed 1, about 1.2\,h on one A100. We deploy the final checkpoint.
 
 \textbf{Per-unit fingerprint.} Each spike casts one vote, split over its sources by amplitude share. This gives a
 16-bin atom histogram $h_u$ per unit. Site and lag are discarded, so $h_u$ is unchanged when the probe moves. Two
-units are compared by the Bhattacharyya coefficient $\mathrm{BC}(h_u,h_v)=\sum_q\sqrt{h_u(q)\,h_v(q)}$.
+units are compared by the Bhattacharyya coefficient $\mathrm{BC}(h_u,h_v)=\sum_q\sqrt{h_u(q)\,h_v(q)}$. Figure~\ref{fig:codebook} shows the atoms and real fingerprints. Eleven atoms are trough-first, the usual
+extracellular spike shape, and carry 84\% of spike amplitude; five are up-first and carry 16\%. A unit's two halves
+almost always have the same fingerprint (median BC 0.999 over 3{,}367 AL032 units). A random other unit from the same
+session scores 0.952. These two kinds of pair separate with AUC 0.994.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig8_codebook.pdf}
+\caption{The codebook and the fingerprint, from the deployed network on all 49.4\,M AL032 spikes. (a) The 16 frozen
+atoms, ordered by their share of spike amplitude. (b) Fingerprints of three units from one session, chosen to differ
+from each other. Bars show the first half of each unit's spikes and ticks the second half. (c) $1-\mathrm{BC}$
+between a unit's two halves (blue) and between a unit and a random other unit from the same session (grey); values
+below $10^{-4}$ are shown in the first bin. Random pairs are easier to tell apart than the nearby, similar-looking
+units a tracker must reject.}
+\label{fig:codebook}
+\end{figure}
 
 \subsection{Plugging the fingerprint into existing trackers}
 \begin{itemize}
-\item \textbf{UnitMatch:} SLT becomes a seventh score, the Hellinger distance between split-half histograms, passed
+\item \textbf{UnitMatch:} The fingerprint becomes a seventh score, the Hellinger distance between split-half histograms, passed
 through UnitMatch's own \texttt{extra\_scores} hook. It enters the total score with weight 1/7 and gets its own
 naive-Bayes likelihood. UnitMatch's code is unchanged.
-\item \textbf{DeepUnitMatch:} the same extra score, added on top of the network similarity. We use the held-out
+\item \textbf{DeepUnitMatch:} The same extra score, added on top of the network similarity. We use the held-out
 checkpoint \texttt{m6\_2}, which never saw AL032 or AL036.
-\item \textbf{pyDANT:} a fifth similarity matrix (Fisher-$z$ of BC). pyDANT's LDA learns its weight at every
+\item \textbf{pyDANT:} A fifth similarity matrix (Fisher-$z$ of BC). pyDANT's LDA learns its weight at every
 iteration, so pyDANT can down-weight it.
 \end{itemize}
 
-\subsection{SLT\_Tracker v1: a non-negative logistic matcher trained on free labels}
-Each unit-half $a$ has seven clues: mean normalised waveform on its peak channel, the SLT histogram, depth, lateral
+\subsection{Our tracker: a non-negative logistic matcher trained on free labels}
+Each unit-half $a$ has seven clues: mean normalised waveform on its peak channel, the FM fingerprint, depth, lateral
 position $x$, log amplitude, spike width and log firing rate. Each clue difference $D_k(a,b)$ is scaled by the
 typical difference between a unit's own two halves, $\sigma_k$. A value of $z\approx 1$ therefore means ``as
 different as a unit is from itself''. For shape clues $z_k=D_k/\sigma_k$; for scalar clues $z_k=(D_k/\sigma_k)^2$,
@@ -151,9 +174,9 @@ same-unit maximum of 6.9.
 \textbf{Motion and acceptance.} Depths are corrected with rigid per-shank DREDge~\cite{windolf2023} computed from
 our own spike positions. A unit $u$ accepts its best candidate $v^*$ only if three rules hold:
 \begin{enumerate}
-\item the choice is mutual;
-\item $v^*$ beats the best runner-up that is not a flagged fragment of $v^*$ by at least 1 log-odds;
-\item $S(u,v^*)$ is within a calibrated slack of $\min(s_u,s_{v^*})$, where $s_u=S(u^{e},u^{l})$ is the unit's own
+\item The choice is mutual.
+\item The candidate $v^*$ beats the best runner-up that is not a flagged fragment of $v^*$ by at least 1 log-odds.
+\item The score $S(u,v^*)$ is within a calibrated slack of $\min(s_u,s_{v^*})$, where $s_u=S(u^{e},u^{l})$ is the unit's own
 self-score.
 \end{enumerate}
 The acceptance rules were tuned only on the simulated and imposed-motion datasets. They were then run once on AL032
@@ -176,11 +199,11 @@ sessions. Neither the network, nor our tracker's design, nor DeepUnitMatch's \te
 
 \textbf{Further tests} (Section~\ref{sec:ten}):
 \begin{itemize}
-\item a relabelled variant (original units cut in half: an upper bound);
-\item the same two tests on a third animal (AL031, single shank) and on two other datasets: MEArec
+\item A relabelled variant (original units cut in half: an upper bound).
+\item The same two tests on a third animal (AL031, single shank) and on two other datasets: MEArec
 simulations~\cite{buccino2021} and real recordings with imposed 50\,$\mu$m probe steps, both on probe types
-the network never saw;
-\item a 12-day MEArec simulation that replays AL032's real day-to-day probe offsets, with exact neuron identity, scored
+the network never saw.
+\item A 12-day MEArec simulation that replays AL032's real day-to-day probe offsets, with exact neuron identity, scored
 on all 66 day pairs (Section~\ref{sec:fail}).
 \end{itemize}
 
@@ -196,12 +219,12 @@ higher (6.8$\pm$0.4\% vs 4.2$\pm$0.8\%).
 
 \section{Results}
 
-\subsection{Main comparison: SLT on vs.\ off, development and held-out animal}
+\subsection{Main comparison: FM on vs.\ off, development and held-out animal}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig1_slt_gain_resort.pdf}
-\caption{Re-sort test. Recall of each tracker without (grey) and with (blue) the frozen SLT fingerprint. Labels give
+\caption{Re-sort test. Recall of each tracker without (grey) and with (blue) the frozen FM fingerprint. Labels give
 the gain in percentage points. AL036 was never seen by the network or by the design of our tracker.}
 \label{fig:main}
 \end{figure}
@@ -209,20 +232,20 @@ the gain in percentage points. AL036 was never seen by the network or by the des
 \begin{table}[t]
 \centering\small
 \caption{Re-sort test, all numbers from \texttt{results/al0\{32,36\}\_resort/summary.csv}. ``Recovered'' is the share
-of pairs missed without SLT that are found with it. Errors and accuracy are for the with-SLT version.}
+of pairs missed without the FM that are found with it. Errors and accuracy are for the with-FM version.}
 \label{tab:main}
 \begin{tabular}{llrrrrrr}
 \toprule
 Animal & Tracker & \multicolumn{2}{c}{Recall (\%)} & Recovered & Wrong & No-partner & Acc. \\
 \cmidrule(lr){3-4}
- & & w/o SLT & with SLT & (\%) & partner & matched & (\%) \\
+ & & w/o FM & with FM & (\%) & partner & matched & (\%) \\
 \midrule
-AL032 & SLT\_Tracker v1 (ours) & 99.7 & 99.7 & -- & 1 & 26/142 & 98.1 \\
+AL032 & Our tracker & 99.7 & 99.7 & -- & 1 & 26/142 & 98.1 \\
  & DeepUnitMatch (held-out) & 84.3 & 98.8 & 93 & 20 & 21/142 & 97.1 \\
  & UnitMatch & 90.9 & 96.5 & 61 & 24 & 17/142 & 97.0 \\
  & pyDANT & 78.7 & 83.8 & 24 & 0 & 7/142 & 99.4 \\
 \midrule
-AL036 & SLT\_Tracker v1 (ours) & 99.4 & 99.4 & -- & 0 & 17/77 & 98.0 \\
+AL036 & Our tracker & 99.4 & 99.4 & -- & 0 & 17/77 & 98.0 \\
  & DeepUnitMatch (held-out) & 86.6 & 99.2 & 94 & 18 & 14/77 & 96.3 \\
  & UnitMatch & 94.1 & 98.2 & 69 & 10 & 13/77 & 97.3 \\
  & pyDANT & 74.0 & 82.2 & 31 & 0 & 3/77 & 99.6 \\
@@ -235,46 +258,60 @@ published tracker on both animals, and accuracy stays within one point. The gain
 on the development animal, so they are not a memory of the pretraining data. On AL032 a day-level bootstrap gives
 $+5.6$ points [4.3, 7.0] for UnitMatch and $+5.1$ [3.6, 6.7] for pyDANT.
 
-DeepUnitMatch gains most: SLT recovers 93--94\% of the pairs it misses. pyDANT gains least, consistent with its LDA
+DeepUnitMatch gains most: the FM recovers 93--94\% of the pairs it misses. pyDANT gains least, consistent with its LDA
 down-weighting the feature. Our tracker finds 99.4--99.7\% of pairs and almost never picks a wrong partner (1 and 0
-cases, against 24 and 10 for UnitMatch + SLT).
+cases, against 24 and 10 for UnitMatch + FM).
 
-\subsection{Controlled study A: the SLT ablation on ten ground-truth tests}
+\subsection{Controlled study A: the FM ablation on ten ground-truth tests}
 \label{sec:ten}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\linewidth]{fig2_slt_gain_ten_tests.pdf}
-\caption{Recall gain from adding SLT, for 3 published trackers on 10 tests: 3 real animals and 2 datasets on other
+\includegraphics[width=0.78\linewidth]{fig2_slt_gain_ten_tests.pdf}
+\caption{Recall gain from adding the FM, for 3 published trackers on 10 tests: 3 real animals and 2 datasets on other
 probe types, each as re-sort and relabelled.}
 \label{fig:ten}
 \end{figure}
 
-We repeat the on/off ablation on all ten tests (Fig.~\ref{fig:ten}). The gain is positive in 30 of 30 cases. Mean
+We repeat the on/off ablation on all ten tests (Fig.~\ref{fig:ten}; full matrix in Fig.~\ref{fig:matrix}). The gain is positive in 30 of 30 cases. Mean
 gains are $+6.7$ points for DeepUnitMatch, $+4.2$ for UnitMatch and $+3.3$ for pyDANT, with the smallest single gain
 $+0.4$ (pyDANT, imposed-motion re-sort). Gains are largest on the real re-sort tests and on the imposed-motion data,
 where hand-built footprint features suffer most from probe movement.
 
-On cross-day AL032 data without ground truth, using an earlier network, we checked the pairs SLT adds to UnitMatch
+Figure~\ref{fig:matrix} sets all seven methods side by side. Our tracker has the highest recall on 5 of the 10
+tests and is within 2.2 points of the best on 4 more; the exception is the simulated relabelled test ($-5.7$ points).
+pyDANT, with or without the FM, is the most accurate method everywhere, but without the FM it also has the lowest recall on
+every re-sort test. Among the other methods our tracker is the most accurate on 6 of the 10 tests. The imposed-motion
+recordings are the hardest test for every method.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig6_comparison_matrix.pdf}
+\caption{All seven methods on all ten ground-truth tests. (a) Recall; (b) accuracy, the share of a method's matches
+that are correct. Boxes mark the best method in each test.}
+\label{fig:matrix}
+\end{figure}
+
+On cross-day AL032 data without ground truth, using an earlier network, we checked the pairs the FM adds to UnitMatch
 with spike-timing statistics
 that no tracker uses. 81\% [77, 86] of the gained pairs are as similar in inter-spike-interval distribution as pairs
-both versions agree on. About 0\% of the pairs SLT removes are.
+both versions agree on. About 0\% of the pairs the FM removes are.
 
 \subsection{Controlled study B: does more pretraining data help?}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{fig3_pretraining_and_scaling.pdf}
+\includegraphics[width=0.88\linewidth]{fig3_pretraining_and_scaling.pdf}
 \caption{(a) Validation variance explained per training cycle for six networks with identical architecture,
 selector, budget and seed, trained on 2.7--24.6\,M spikes. (b) Cross-day pairs found on the 12 AL032 sessions when
-each network's fingerprint is added (dashed: without SLT). There is no ground truth here; 95\% intervals are about
+each network's fingerprint is added (dashed: without the FM). There is no ground truth here; 95\% intervals are about
 $\pm$1{,}000 pairs for UnitMatch and $\pm$700 for pyDANT.}
 \label{fig:scaling}
 \end{figure}
 
 We trained six networks that differ only in their training block, from 80\% of one session (2.7\,M spikes) to 50\% of
 all twelve (24.6\,M). Reconstruction does not scale: variance explained on all 49.4\,M spikes is 0.791--0.804 for every
-network (Fig.~\ref{fig:scaling}a). Every network raises UnitMatch's cross-day pair count above the no-SLT baseline
+network (Fig.~\ref{fig:scaling}a). Every network raises UnitMatch's cross-day pair count above the no-FM baseline
 (6{,}847 $\rightarrow$ 7{,}558--8{,}689), but not in a consistent order of data size. pyDANT is unaffected
 (7{,}350--7{,}432 vs 7{,}360; Fig.~\ref{fig:scaling}b).
 
@@ -283,7 +320,7 @@ not the data. Learning the codebook during training was also tested and changed 
 
 \textbf{Seeds and variance.} Retraining with a different seed gives fingerprint similarities that correlate at
 $r=0.97$--0.99 with the original network's. Across 24 network variants (codebooks, seeds, training sizes), the per-pair
-standard deviation of the SLT score is 0.027--0.047, about a tenth of the 0.25 gap between matched and unmatched pairs.
+standard deviation of the FM score is 0.027--0.047, about a tenth of the 0.25 gap between matched and unmatched pairs.
 
 \subsection{Controlled study C: transfer to a new animal and new probes}
 
@@ -314,10 +351,10 @@ transfers fully. Across probe geometries it degrades, yet it still helps all thr
 \label{sec:fail}
 
 \textbf{Half-row probe offsets.} On the 12-day simulation with exact identity, our tracker has the best overall recall
-(74.9\%, vs 66.8\% for UnitMatch + SLT, 62.3\% for UnitMatch and 41.5\% for DeepUnitMatch + SLT). Every
+(74.9\%, vs 66.8\% for UnitMatch + FM, 62.3\% for UnitMatch and 41.5\% for DeepUnitMatch + FM). Every
 footprint-based matcher, however, degrades as the day's probe offset moves away from a multiple of
 40\,$\mu$m, the repeat distance of NP1.0's contact rows (Fig.~\ref{fig:fail}). From the 0--7 to the
-14--20\,$\mu$m bin, our tracker falls from 88\% to 64\% and DeepUnitMatch + SLT from 76\% to 9\%.
+14--20\,$\mu$m bin, our tracker falls from 88\% to 64\% and DeepUnitMatch + FM from 76\% to 9\%.
 
 The cause is geometric: half a row pair changes the sampled footprint itself, which no depth shift can undo.
 pyDANT avoids it by interpolating waveforms to the corrected position. Run on all 12 days at once, it reaches 89.9\% on
@@ -325,15 +362,15 @@ the 45 day pairs where its motion estimate is right, but 0\% on the 20 pairs acr
 misses.
 
 \textbf{No-partner false matches.} Our tracker's remaining errors are units without a true partner that still take a
-match: 18\% of them on AL032 and 22\% on AL036 (24 and 15 without the SLT clue).
+match: 18\% of them on AL032 and 22\% on AL036 (24 and 15 without the FM clue).
 
 \textbf{Calibration collapse.} In the relabelled test, on one AL032 session (2020-03-19, excluded from the re-sort test
 for all methods), an earlier version's within-recording fit collapsed to near-zero weights. The margin rule then rejected 111 correct matches, so recall fell
 to 0.56 although the correct partner still ranked first 98\% of the time. Identification was fine; calibration
 failed.
 
-\textbf{Ceiling effect.} Our tracker finds 1{,}363/1{,}367 and 825/830 pairs with \emph{and} without its SLT clue. The
-re-sort test therefore cannot measure what SLT adds to our own matcher; only a harder, cross-day test with ground
+\textbf{Ceiling effect.} Our tracker finds 1{,}363/1{,}367 and 825/830 pairs with \emph{and} without its FM clue. The
+re-sort test therefore cannot measure what the FM adds to our own matcher; only a harder, cross-day test with ground
 truth can. On simulated relabelled data our tracker is weaker than the best baseline (93.2\% vs 98.9\%), because
 fragments of one simulated neuron cost it margin rejections.
 
@@ -342,12 +379,15 @@ fragments of one simulated neuron cost it margin rejections.
 
 \textbf{Hypotheses.}
 \begin{itemize}
-\item \emph{Confirmed:} a reconstruction-only network yields a fingerprint that helps every tracker it is plugged
+\item \emph{Reproduction, mostly yes:} On the UnitMatch paper's own five-mouse release, our unit retention
+(28.7\% vs 25.2\%) and share of units tracked across days (39.6\% vs 42\%) fall within the paper's reported spread;
+only the within-day unexpected non-match rate is higher (6.8\% vs 4.2\%).
+\item \emph{Confirmed:} A reconstruction-only network yields a fingerprint that helps every tracker it is plugged
 into. Its value does not depend on how the tracker uses it: naive-Bayes likelihood, LDA-weighted similarity, an extra
 score beside a learned network, or a logistic clue.
-\item \emph{Confirmed:} it transfers frozen to a held-out animal with no loss.
-\item \emph{Partly confirmed:} it transfers to new probe geometries with a clear loss in reconstruction.
-\item \emph{Rejected:} more pretraining data does not help. The pretrained part behaves like a foundation model in
+\item \emph{Confirmed:} It transfers frozen to a held-out animal with no loss.
+\item \emph{Partly confirmed:} It transfers to new probe geometries with a clear loss in reconstruction.
+\item \emph{Rejected:} More pretraining data does not help. The pretrained part behaves like a foundation model in
 how it is used (once trained, reused frozen across animals, probes and four downstream systems), but not in how it
 scales.
 \end{itemize}
@@ -364,6 +404,9 @@ fingerprint capture complementary information.
 \item The main test compares two halves of one recording, not different days. Cross-day ground truth comes only from
 simulation.
 \item The re-sort answer key is only as good as the two reference sorts.
+\item Each tracking result comes from one run of one network (seed 1). A second seed gives fingerprint similarities
+correlated at $r=0.97$--0.99 with the first, so seed variance looks small, but we did not repeat the tracking tests
+across seeds.
 \end{itemize}
 
 \textbf{Lessons.}
@@ -374,22 +417,27 @@ the expected number of matches more than the feature's quality.
 \item Most of the remaining errors are decision errors (accept or reject), not ranking errors.
 \end{itemize}
 
-\textbf{Next.} An end-to-end matcher would make the decision layer learned as well:
+\textbf{Next.}
 \begin{itemize}
-\item a contrastive encoder over each unit's SLT decompositions, trained with InfoNCE~\cite{oord2018} on within-day
-halves and fake-day augmentations;
-\item a Sinkhorn assignment with a ``no partner'' option~\cite{sarlin2020} in place of the hand-set acceptance rules;
-\item cycle consistency across sessions as a label-free cross-day signal.
+\item An end-to-end matcher would make the decision layer learned as well:
+\begin{itemize}
+\item A contrastive encoder over each unit's FM decompositions, trained with InfoNCE~\cite{oord2018} on within-day
+halves and fake-day augmentations.
+\item A Sinkhorn assignment with a ``no partner'' option~\cite{sarlin2020} in place of the hand-set acceptance rules.
+\item Cycle consistency across sessions as a label-free cross-day signal.
+\end{itemize}
 \end{itemize}
 
-\paragraph{Acknowledgments.} The NN4 network source was written by a lab collaborator and is used unchanged. We also
-use UnitMatch, UnitMatchPy and DeepUnitMatch (van Beest et al.; Qiu and Agarwal), pyDANT, SpikeInterface (DREDge) and
+\paragraph{Contributions.} Thiago Viegas worked on the development of the neural network and the evaluation
+pipeline alongside Anushk Pandey.
+
+\paragraph{Acknowledgments.} We use UnitMatch, UnitMatchPy and DeepUnitMatch (van Beest et al.; Qiu and Agarwal), pyDANT, SpikeInterface (DREDge) and
 iblsorter/Kilosort~2.5. The MEArec simulations and imposed-motion recordings were made by Anushk Pandey. \emph{LLM use:}
 Claude (Anthropic), used through Claude Code, was a coding assistant throughout the project. It helped write
 analysis, tracking and scoring code, assembled the repository and the figure scripts, and helped draft this report.
 The authors checked the code and results.
 
-\small
+\footnotesize
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{vanbeest2024} E.~H. van~Beest, C.~Bimbard, et al. Tracking neurons across days with high-density probes.
 \emph{Nature Methods}, 2024. Data: doi:10.5522/04/24411841.

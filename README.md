@@ -2,12 +2,9 @@
 
 Deep Learning, Fall 2026, Project 3.
 
-**Team:** Thiago Viegas (tjv235) and Anushk Pandey (ap7151).
+**Team:** Thiago Viegas (tjv235) and Anushk Pandey (ap7151). Thiago Viegas worked on the development of the neural
+network and the evaluation pipeline alongside Anushk Pandey.
 
-| Part | Who |
-|---|---|
-| SLT spike model: training data, codebook, network training and scaling study, transfer to new animals and probes | Thiago Viegas, Anushk Pandey |
-| Unit tracking: ground-truth tests (re-sort, relabelled, chronic simulation), SLT inside UnitMatch / pyDANT / DeepUnitMatch, SLT_Tracker v1, evaluation | Thiago Viegas |
 **Repository:** https://github.com/thiagoviegas06/SLT_Tracker · **Report:** `report/report.pdf` (source `report/report.tex`).
 
 ## Research question
@@ -48,7 +45,7 @@ a network pretrained only to reconstruct spikes, with no identity labels, gives 
 | `scripts/make_figures.py` | Rebuilds every figure (`figures/`) and table (`tables/`) of the report from `results/` | **yes** (seconds, laptop) |
 | `notebooks/results_walkthrough.ipynb` | Executed notebook: every number quoted in the report, recomputed and shown | **yes** |
 | `results/` | Saved scorer outputs (CSV/JSON), training histories, run logs; see the table below | n/a |
-| `slt_network/` | The SLT network: model (`vendor/`, NN4 by a collaborator), training, codebook extraction, inference, per-unit histogram; `checkpoint/` has the deployed weights | needs staged spikes |
+| `slt_network/` | The SLT network: model (`vendor/`, NN4, developed with lab colleague Akshat), training, codebook extraction, inference, per-unit histogram; `checkpoint/` has the deployed weights | needs staged spikes |
 | `tracker_v1/` | Our tracker's library (`f_track/`: noise-scaled clues, non-negative logistic score, DREDge motion, acceptance rules) and its math (`docs/`) | needs staged spikes |
 | `baselines/` | UnitMatch replication; UnitMatch, pyDANT and DeepUnitMatch with the SLT score hooked in (`pydant/slt_branch.patch`) | needs sorted data |
 | `ground_truth_tests/` | The half-session re-sort test and relabelled test for AL032 and AL036 (answer key, unit QC, tracker runs, scorers); the extra datasets; the chronic MEArec cross-day scorer | needs raw data |
@@ -71,6 +68,9 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/results_walkthroug
 | `fig3_pretraining_and_scaling` | (a) validation curves of 6 networks; (b) tracking pairs vs training spikes | `results/pretraining_scaling/` |
 | `fig4_transfer` | Variance explained of the frozen network on 4 datasets | `results/transfer_*_logs/` |
 | `fig5_failure_offset_phase` | Cross-day recall vs probe-offset phase (chronic MEArec, 66 day pairs) | `results/chronic_mearec_al032_trains/by_offset_phase.csv` |
+| `fig6_comparison_matrix` | Recall and accuracy of all 7 methods on all 10 ground-truth tests (heatmaps) | `results/scorecard/v1_summary.json` |
+| `fig7_architecture` | Method overview: SLT pretraining and the two ways the frozen fingerprint is used | the 16 learned atoms in `slt_network/checkpoint/codebook_*/codebook.npz` (other glyphs are illustrations) |
+| `fig8_codebook` | The 16 atoms and their share of AL032 spikes; real fingerprints of three units; same-unit vs other-unit similarity | `results/slt_fingerprints_al032/pooled_spike_codebook_M16.npz` |
 
 ## Full pipeline (NYU HPC; data in `data/PATHS.md`)
 
@@ -94,7 +94,7 @@ Network training: `slt_network/batch_files/train_nn4_scale.sbatch` (task 4 = the
 
 ## Models and hyperparameters
 
-**SLT network** (`scale_s1to12_502030_search_s1`; architecture by a collaborator, NN4 / `V4Net`, vendored unchanged):
+**SLT network** (`scale_s1to12_502030_search_s1`; NN4 / `V4Net`, developed with lab colleague Akshat):
 
 - Input: 10-channel × 90-sample spike snippet (300–6000 Hz band-pass, common median reference).
 - Output: up to R = 4 sources per spike, each with a spatial site (one of 512), a temporal atom (one of M = 16), a lag
@@ -146,7 +146,8 @@ Network training: `slt_network/batch_files/train_nn4_scale.sbatch` (task 4 = the
 ## Acknowledgments
 
 - **External code:**
-  - The NN4 network source (`slt_network/vendor/`) was written by a lab collaborator and is used unchanged.
+  - The NN4 network was developed together with lab colleague Akshat: his base code is in `slt_network/vendor/`,
+    and our adaptations (data pipeline, training, codebook, inference and per-unit fingerprints) are in `slt_network/code/`.
   - UnitMatch/UnitMatchPy and DeepUnitMatch (van Beest et al.).
   - pyDANT (github.com/jiumao2/pyDANT).
   - SpikeInterface (DREDge motion estimation).
